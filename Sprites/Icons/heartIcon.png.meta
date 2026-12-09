@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: 1a36271ce145a124c951d70e089d2bb7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3329228997942438077
+    second: heartIcon_0
+  - first:
+      213: 9200663780140972471
+    second: heartIcon_1
+  - first:
+      213: -9151920427395133787
+    second: heartIcon_2
+  - first:
+      213: 211557478882323238
+    second: heartIcon_3
+  - first:
+      213: 6123826122280000093
+    second: heartIcon_4
+  - first:
+      213: -4723389768579416568
+    second: heartIcon_5
+  - first:
+      213: 6185359682409657175
+    second: heartIcon_6
+  - first:
+      213: 8029087246134765463
+    second: heartIcon_7
+  - first:
+      213: 2227225748986754160
+    second: heartIcon_8
+  - first:
+      213: 2293270016785340177
+    second: heartIcon_9
+  - first:
+      213: 2054698608967542648
+    second: heartIcon_10
+  - first:
+      213: 3537090985181837117
+    second: heartIcon_11
+  - first:
+      213: -7135544886673858818
+    second: heartIcon_12
+  - first:
+      213: 7330632938512510380
+    second: heartIcon_13
+  - first:
+      213: -8319474433452054346
+    second: heartIcon_14
+  - first:
+      213: -8109780203329908532
+    second: heartIcon_15
+  - first:
+      213: -1919545765182368918
+    second: heartIcon_16
+  - first:
+      213: 6397334476421623776
+    second: heartIcon_17
+  - first:
+      213: 6569885060509799221
+    second: heartIcon_18
+  - first:
+      213: -133311272293465037
+    second: heartIcon_19
+  - first:
+      213: -5539978727126195898
+    second: heartIcon_20
+  - first:
+      213: 5456063268938307832
+    second: heartIcon_21
+  - first:
+      213: 3165810372633729742
+    second: heartIcon_22
+  - first:
+      213: 3462990369283492563
+    second: heartIcon_23
+  - first:
+      213: -7312124311237348180
+    second: heartIcon_24
+  - first:
+      213: 415032970742906070
+    second: heartIcon_25
+  - first:
+      213: 172473196851680645
+    second: heartIcon_26
+  - first:
+      213: 1195801421171864698
+    second: heartIcon_27
+  - first:
+      213: -5148301326623805121
+    second: heartIcon_28
+  - first:
+      213: 3990400190451263005
+    second: heartIcon_29
+  - first:
+      213: -3513740496771575599
+    second: heartIcon_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heartIcon_0
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 258
+        width: 750
+        height: 663
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8e946722cc33e20800000000000000
+      internalID: 3329228997942438077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_1
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1023
+        width: 37
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9fa19f5f25faf70800000000000000
+      internalID: 9200663780140972471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1013
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aec8783cd8ddf080800000000000000
+      internalID: -9151920427395133787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_3
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 1011
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bab5af76a9fe200800000000000000
+      internalID: 211557478882323238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1008
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ad1cca9633cf450800000000000000
+      internalID: 6123826122280000093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_5
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 995
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80efb14f706237eb0800000000000000
+      internalID: -4723389768579416568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_6
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 935
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753fc061cdfc6d550800000000000000
+      internalID: 6185359682409657175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_7
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 939
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7976b787f4c0d6f60800000000000000
+      internalID: 8029087246134765463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_8
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 754
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07475f2b402b8ee10800000000000000
+      internalID: 2227225748986754160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_9
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 777
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1175b841ee453df10800000000000000
+      internalID: 2293270016785340177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_10
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 688
+        width: 43
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877eff3af71c38c10800000000000000
+      internalID: 2054698608967542648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 722
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37fffdb285461130800000000000000
+      internalID: 3537090985181837117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_12
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 753
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe13f63bb379fc90800000000000000
+      internalID: -7135544886673858818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_13
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 686
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cade0d671d3abb560800000000000000
+      internalID: 7330632938512510380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_14
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 646
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8652cc41a4b8c80800000000000000
+      internalID: -8319474433452054346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_15
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 642
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0960e5fd5447f80800000000000000
+      internalID: -8109780203329908532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_16
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 625
+        width: 19
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a631338fb476c55e0800000000000000
+      internalID: -1919545765182368918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_17
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 615
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef6870dfc5e7c850800000000000000
+      internalID: 6397334476421623776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_18
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 563
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53315de57abec2b50800000000000000
+      internalID: 6569885060509799221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_19
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 537
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334846aaa12662ef0800000000000000
+      internalID: -133311272293465037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_20
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 290
+        width: 77
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6412c6223ba0e13b0800000000000000
+      internalID: -5539978727126195898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_21
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 290
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8df19b2a4d7bb40800000000000000
+      internalID: 5456063268938307832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_22
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 288
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca941fb2c73feb20800000000000000
+      internalID: 3165810372633729742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_23
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 256
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dacdb5a4630f0030800000000000000
+      internalID: 3462990369283492563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_24
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 264
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca433332ead168a90800000000000000
+      internalID: -7312124311237348180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_25
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 200
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcb437b94e72c500800000000000000
+      internalID: 415032970742906070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_26
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 192
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585de9f657fb46200800000000000000
+      internalID: 172473196851680645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_27
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 176
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a743bd29e07589010800000000000000
+      internalID: 1195801421171864698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_28
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 175
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f317ae5683f8d88b0800000000000000
+      internalID: -5148301326623805121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_29
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 182
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16af77c4dfb06730800000000000000
+      internalID: 3990400190451263005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heartIcon_30
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 185
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0960182afac3fc0800000000000000
+      internalID: -3513740496771575599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ba0392d405dc381438ce86a9847fe07f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      heartIcon_0: 3329228997942438077
+      heartIcon_1: 9200663780140972471
+      heartIcon_10: 2054698608967542648
+      heartIcon_11: 3537090985181837117
+      heartIcon_12: -7135544886673858818
+      heartIcon_13: 7330632938512510380
+      heartIcon_14: -8319474433452054346
+      heartIcon_15: -8109780203329908532
+      heartIcon_16: -1919545765182368918
+      heartIcon_17: 6397334476421623776
+      heartIcon_18: 6569885060509799221
+      heartIcon_19: -133311272293465037
+      heartIcon_2: -9151920427395133787
+      heartIcon_20: -5539978727126195898
+      heartIcon_21: 5456063268938307832
+      heartIcon_22: 3165810372633729742
+      heartIcon_23: 3462990369283492563
+      heartIcon_24: -7312124311237348180
+      heartIcon_25: 415032970742906070
+      heartIcon_26: 172473196851680645
+      heartIcon_27: 1195801421171864698
+      heartIcon_28: -5148301326623805121
+      heartIcon_29: 3990400190451263005
+      heartIcon_3: 211557478882323238
+      heartIcon_30: -3513740496771575599
+      heartIcon_4: 6123826122280000093
+      heartIcon_5: -4723389768579416568
+      heartIcon_6: 6185359682409657175
+      heartIcon_7: 8029087246134765463
+      heartIcon_8: 2227225748986754160
+      heartIcon_9: 2293270016785340177
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

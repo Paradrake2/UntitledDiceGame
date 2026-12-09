@@ -1,0 +1,1393 @@
+fileFormatVersion: 2
+guid: d663a9386cccc1449880603a3e91357e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1948493957703550831
+    second: shieldIcon_0
+  - first:
+      213: 5275481366237848578
+    second: shieldIcon_1
+  - first:
+      213: -6655392033917970631
+    second: shieldIcon_2
+  - first:
+      213: 3341620464196394140
+    second: shieldIcon_3
+  - first:
+      213: 1871279189987872796
+    second: shieldIcon_4
+  - first:
+      213: -3980768813791452898
+    second: shieldIcon_5
+  - first:
+      213: -5930674647687865149
+    second: shieldIcon_6
+  - first:
+      213: -5164815859248325893
+    second: shieldIcon_7
+  - first:
+      213: -7400404159910016777
+    second: shieldIcon_8
+  - first:
+      213: -7322549589917392983
+    second: shieldIcon_9
+  - first:
+      213: -3825617660520425155
+    second: shieldIcon_10
+  - first:
+      213: 9011371362286434552
+    second: shieldIcon_11
+  - first:
+      213: 7382217451183985849
+    second: shieldIcon_12
+  - first:
+      213: 7610849948543009298
+    second: shieldIcon_13
+  - first:
+      213: 1579058585219539607
+    second: shieldIcon_14
+  - first:
+      213: 8448089123866159531
+    second: shieldIcon_15
+  - first:
+      213: -1592183621041975518
+    second: shieldIcon_16
+  - first:
+      213: 2437899976078438412
+    second: shieldIcon_17
+  - first:
+      213: 5244437059566366064
+    second: shieldIcon_18
+  - first:
+      213: -2242016724434483578
+    second: shieldIcon_19
+  - first:
+      213: -7560025922734626111
+    second: shieldIcon_20
+  - first:
+      213: 4837062703861494136
+    second: shieldIcon_21
+  - first:
+      213: -8489223977767693103
+    second: shieldIcon_22
+  - first:
+      213: -5156131049535241773
+    second: shieldIcon_23
+  - first:
+      213: -534989629973249161
+    second: shieldIcon_24
+  - first:
+      213: -2924684555944270901
+    second: shieldIcon_25
+  - first:
+      213: 5351634491042126655
+    second: shieldIcon_26
+  - first:
+      213: -3337090954463667521
+    second: shieldIcon_27
+  - first:
+      213: -2602862331438601434
+    second: shieldIcon_28
+  - first:
+      213: 1101674701053737111
+    second: shieldIcon_29
+  - first:
+      213: 5398745527557330984
+    second: shieldIcon_30
+  - first:
+      213: 2879388671464935514
+    second: shieldIcon_31
+  - first:
+      213: -3316564285642192152
+    second: shieldIcon_32
+  - first:
+      213: -6164055346939839013
+    second: shieldIcon_33
+  - first:
+      213: 3777331309985455500
+    second: shieldIcon_34
+  - first:
+      213: -4239180478404326992
+    second: shieldIcon_35
+  - first:
+      213: -367700611687991385
+    second: shieldIcon_36
+  - first:
+      213: -9146077360767131587
+    second: shieldIcon_37
+  - first:
+      213: 5751608906888582245
+    second: shieldIcon_38
+  - first:
+      213: -5858990239774380833
+    second: shieldIcon_39
+  - first:
+      213: -6700270129386281330
+    second: shieldIcon_40
+  - first:
+      213: -4579162404734145803
+    second: shieldIcon_41
+  - first:
+      213: -5247459932548697882
+    second: shieldIcon_42
+  - first:
+      213: 2612029906476011830
+    second: shieldIcon_43
+  - first:
+      213: 8351595182847335620
+    second: shieldIcon_44
+  - first:
+      213: 8563450423612676882
+    second: shieldIcon_45
+  - first:
+      213: 162605681088332533
+    second: shieldIcon_46
+  - first:
+      213: -6167096442805958758
+    second: shieldIcon_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shieldIcon_0
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 208
+        width: 689
+        height: 794
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198b51ca11f85f4e0800000000000000
+      internalID: -1948493957703550831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 1142
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204acc51a56463940800000000000000
+      internalID: 5275481366237848578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_2
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1120
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937da59f43c43a3a0800000000000000
+      internalID: -6655392033917970631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_3
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1125
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c1a968b12df5e20800000000000000
+      internalID: 3341620464196394140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_4
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1102
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10dec2428e18f910800000000000000
+      internalID: 1871279189987872796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_5
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 1037
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11e109dad771c8c0800000000000000
+      internalID: -3980768813791452898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_6
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 1044
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc562a74d202bda0800000000000000
+      internalID: -5930674647687865149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_7
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1018
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa13332753e258b0800000000000000
+      internalID: -5164815859248325893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_8
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1018
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f88d3620ab7c4990800000000000000
+      internalID: -7400404159910016777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_9
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1031
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af9acac1f3116a90800000000000000
+      internalID: -7322549589917392983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_10
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1026
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39183ab10da8eac0800000000000000
+      internalID: -3825617660520425155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_11
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 1023
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8f53c7282de0d70800000000000000
+      internalID: 9011371362286434552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_12
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 1021
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4d280c8a7e27660800000000000000
+      internalID: 7382217451183985849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_13
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1005
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212c4b544bb2f9960800000000000000
+      internalID: 7610849948543009298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_14
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1011
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792aa83ca61f9e510800000000000000
+      internalID: 1579058585219539607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_15
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 995
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba922ea5c44ad3570800000000000000
+      internalID: 8448089123866159531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_16
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 998
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f0992be6d67e9e0800000000000000
+      internalID: -1592183621041975518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_17
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 1003
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00b6189c1925d120800000000000000
+      internalID: 2437899976078438412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_18
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 992
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07de85e28bbf7c840800000000000000
+      internalID: 5244437059566366064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_19
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 973
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6860997faa1c2e0e0800000000000000
+      internalID: -2242016724434483578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 815
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca68ae5a74651790800000000000000
+      internalID: -7560025922734626111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_21
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 770
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87174fbb6e2b02340800000000000000
+      internalID: 4837062703861494136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_22
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 744
+        width: 17
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d49d6225c7303a80800000000000000
+      internalID: -8489223977767693103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_23
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 778
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d10719f02eb178b0800000000000000
+      internalID: -5156131049535241773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_24
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 782
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7734dea14c55398f0800000000000000
+      internalID: -534989629973249161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_25
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 767
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3eeda54ee6967d0800000000000000
+      internalID: -2924684555944270901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_26
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 720
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b5b462733d44a40800000000000000
+      internalID: 5351634491042126655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_27
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 655
+        width: 36
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba1604257540b1d0800000000000000
+      internalID: -3337090954463667521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_28
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 696
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b6b570086c0ebd0800000000000000
+      internalID: -2602862331438601434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_29
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 669
+        width: 15
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798b75ebd4fe94f00800000000000000
+      internalID: 1101674701053737111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_30
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 685
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82898ca14723cea40800000000000000
+      internalID: 5398745527557330984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_31
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 683
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5093f4bdb4a5f720800000000000000
+      internalID: 2879388671464935514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_32
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 647
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eacc87aa5239f1d0800000000000000
+      internalID: -3316564285642192152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_33
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 623
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddbdcd0250e47aa0800000000000000
+      internalID: -6164055346939839013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_34
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 626
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8dd4a230d6cb6430800000000000000
+      internalID: 3777331309985455500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_35
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 606
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b980f5a0d76b25c0800000000000000
+      internalID: -4239180478404326992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_36
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 580
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7b4a8ed3aa5eaf0800000000000000
+      internalID: -367700611687991385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_37
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 558
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30ab3f291b921180800000000000000
+      internalID: -9146077360767131587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_38
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 525
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5641116d3d1d1df40800000000000000
+      internalID: 5751608906888582245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_39
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 485
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc64cf4b6fa0bea0800000000000000
+      internalID: -5858990239774380833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_40
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 218
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8625ce11dbd303a0800000000000000
+      internalID: -6700270129386281330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_41
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 209
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa6ff8ed0c8370c0800000000000000
+      internalID: -4579162404734145803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_42
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 195
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0f65b5ef64d27b0800000000000000
+      internalID: -5247459932548697882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_43
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 153
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631133e5c5bcf3420800000000000000
+      internalID: 2612029906476011830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_44
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 120
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc9a75f193d6e370800000000000000
+      internalID: 8351595182847335620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_45
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 104
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21b1a170acc77d670800000000000000
+      internalID: 8563450423612676882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_46
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 80
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f20bb36101b14200800000000000000
+      internalID: 162605681088332533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldIcon_47
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 82
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a97c9feb5721a6aa0800000000000000
+      internalID: -6167096442805958758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ae0423825d3fd64aa8eea2063296a1e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shieldIcon_0: -1948493957703550831
+      shieldIcon_1: 5275481366237848578
+      shieldIcon_10: -3825617660520425155
+      shieldIcon_11: 9011371362286434552
+      shieldIcon_12: 7382217451183985849
+      shieldIcon_13: 7610849948543009298
+      shieldIcon_14: 1579058585219539607
+      shieldIcon_15: 8448089123866159531
+      shieldIcon_16: -1592183621041975518
+      shieldIcon_17: 2437899976078438412
+      shieldIcon_18: 5244437059566366064
+      shieldIcon_19: -2242016724434483578
+      shieldIcon_2: -6655392033917970631
+      shieldIcon_20: -7560025922734626111
+      shieldIcon_21: 4837062703861494136
+      shieldIcon_22: -8489223977767693103
+      shieldIcon_23: -5156131049535241773
+      shieldIcon_24: -534989629973249161
+      shieldIcon_25: -2924684555944270901
+      shieldIcon_26: 5351634491042126655
+      shieldIcon_27: -3337090954463667521
+      shieldIcon_28: -2602862331438601434
+      shieldIcon_29: 1101674701053737111
+      shieldIcon_3: 3341620464196394140
+      shieldIcon_30: 5398745527557330984
+      shieldIcon_31: 2879388671464935514
+      shieldIcon_32: -3316564285642192152
+      shieldIcon_33: -6164055346939839013
+      shieldIcon_34: 3777331309985455500
+      shieldIcon_35: -4239180478404326992
+      shieldIcon_36: -367700611687991385
+      shieldIcon_37: -9146077360767131587
+      shieldIcon_38: 5751608906888582245
+      shieldIcon_39: -5858990239774380833
+      shieldIcon_4: 1871279189987872796
+      shieldIcon_40: -6700270129386281330
+      shieldIcon_41: -4579162404734145803
+      shieldIcon_42: -5247459932548697882
+      shieldIcon_43: 2612029906476011830
+      shieldIcon_44: 8351595182847335620
+      shieldIcon_45: 8563450423612676882
+      shieldIcon_46: 162605681088332533
+      shieldIcon_47: -6167096442805958758
+      shieldIcon_5: -3980768813791452898
+      shieldIcon_6: -5930674647687865149
+      shieldIcon_7: -5164815859248325893
+      shieldIcon_8: -7400404159910016777
+      shieldIcon_9: -7322549589917392983
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

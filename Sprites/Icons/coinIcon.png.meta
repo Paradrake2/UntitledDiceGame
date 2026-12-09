@@ -1,0 +1,309 @@
+fileFormatVersion: 2
+guid: 0f18db3d3edc338458c4aeb424ada3bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7090092752128378902
+    second: coinIcon_0
+  - first:
+      213: -4692940001997193896
+    second: coinIcon_1
+  - first:
+      213: 7398656433870224778
+    second: coinIcon_2
+  - first:
+      213: 1902853911545444647
+    second: coinIcon_3
+  - first:
+      213: 3294214113995147076
+    second: coinIcon_4
+  - first:
+      213: -1974440606497552461
+    second: coinIcon_5
+  - first:
+      213: -3731079439070484186
+    second: coinIcon_6
+  - first:
+      213: -7646999337974672481
+    second: coinIcon_7
+  - first:
+      213: 4572286369671728321
+    second: coinIcon_8
+  - first:
+      213: -5557650411802647162
+    second: coinIcon_9
+  - first:
+      213: -4039282777938098397
+    second: coinIcon_10
+  - first:
+      213: 4756175483743107105
+    second: coinIcon_11
+  - first:
+      213: 5716476731267921530
+    second: coinIcon_12
+  - first:
+      213: -4211887667816904505
+    second: coinIcon_13
+  - first:
+      213: -5896987043071425204
+    second: coinIcon_14
+  - first:
+      213: -4418822044422713811
+    second: coinIcon_15
+  - first:
+      213: 3003220383945081518
+    second: coinIcon_16
+  - first:
+      213: 8314322075508173451
+    second: coinIcon_17
+  - first:
+      213: 4167173387407302745
+    second: coinIcon_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: coinIcon_0
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 271
+        width: 466
+        height: 487
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7f0d4f43eea9d90800000000000000
+      internalID: -7090092752128378902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coinIcon_12
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 152
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76b206cc41055f40800000000000000
+      internalID: 5716476731267921530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coinIcon_17
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 25
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a6ad260e7626370800000000000000
+      internalID: 8314322075508173451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coinIcon_18
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 25
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 950afd10e16c4d930800000000000000
+      internalID: 4167173387407302745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 220be917327bca2448948494e20af5f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      coinIcon_0: -7090092752128378902
+      coinIcon_1: -4692940001997193896
+      coinIcon_10: -4039282777938098397
+      coinIcon_11: 4756175483743107105
+      coinIcon_12: 5716476731267921530
+      coinIcon_13: -4211887667816904505
+      coinIcon_14: -5896987043071425204
+      coinIcon_15: -4418822044422713811
+      coinIcon_16: 3003220383945081518
+      coinIcon_17: 8314322075508173451
+      coinIcon_18: 4167173387407302745
+      coinIcon_2: 7398656433870224778
+      coinIcon_3: 1902853911545444647
+      coinIcon_4: 3294214113995147076
+      coinIcon_5: -1974440606497552461
+      coinIcon_6: -3731079439070484186
+      coinIcon_7: -7646999337974672481
+      coinIcon_8: 4572286369671728321
+      coinIcon_9: -5557650411802647162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

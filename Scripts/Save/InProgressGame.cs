@@ -46,7 +46,7 @@ public class InProgressGame
 
     public static InProgressGame CreateFromCurrentState()
     {
-        Player player = GameObject.FindFirstObjectByType<Player>();
+        Player player = GameObject.FindAnyObjectByType<Player>();
         CombatManager combatManager = CombatManager.Instance;
         BattleCardManager battleCardManager = BattleCardManager.Instance;
 
@@ -122,7 +122,7 @@ public class InProgressGame
 
     public void LoadGame()
     {
-        Player player = GameObject.FindFirstObjectByType<Player>();
+        Player player = GameObject.FindAnyObjectByType<Player>();
         if (player != null)
         {
             player.SetCoins(currentCoins);

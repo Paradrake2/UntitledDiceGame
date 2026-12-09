@@ -3,25 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    public static MainMenuManager Instance { get; private set; }
-
     [SerializeField] private GameObject StartGameButton;
     [SerializeField] private GameObject ContinueGameButton;
     [SerializeField] private GameObject QuitGameButton;
     [SerializeField] private Transform upgradePanel;
     [SerializeField] private Transform achievementPanel;
-
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
 
     private void OnEnable()
     {
