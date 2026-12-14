@@ -44,8 +44,8 @@ public class ShopCardEquipUI : MonoBehaviour
             BattleCardManager.Instance.StartUp -= PopulateSelectedCards;
         }
     }
-    // the way this is intended to work is that it populates the selectedCards array with the cards currently in the BattleCardManager when the shop is opened,
-    // and then when the shop is closed, it sets all the cards in the BattleCardManager to the selected cards in the shop
+    // Read the equipped loadout when the shop opens. Equip changes are written to
+    // BattleCardManager immediately so refreshes use the current selection.
     public void HandleCardSelection(bool isStart)
     {
         if (isStart)
@@ -110,17 +110,22 @@ public class ShopCardEquipUI : MonoBehaviour
             Debug.LogError($"Invalid card position: {position}. Must be between 1 and 6.");
             return;
         }
-        // check if card has reached max placements
-        if (card.CanPlace())
+        if (card == null) return;
+        if (bcm == null)
         {
-            selectedCards[position - 1].RemovePlacement();
-            selectedCards[position - 1] = card;
-            
-            if (cardUIs != null && position - 1 < cardUIs.Length && cardUIs[position - 1] != null)
-            {
-                cardUIs[position - 1].SetCard(card);
-            }
-            card.PlaceCard();
+            Debug.LogError("BattleCardManager is not assigned to ShopCardEquipUI");
+            return;
+        }
+
+        Card runtimeCard = CardManager.Instance != null ? CardManager.Instance.CreateRuntimeCard(card) : card;
+        if (bcm.GetCard(position) == runtimeCard || !runtimeCard.CanPlace()) return;
+
+        bcm.SetCard(position, runtimeCard);
+        selectedCards[position - 1] = bcm.GetCard(position);
+
+        if (cardUIs != null && position - 1 < cardUIs.Length && cardUIs[position - 1] != null)
+        {
+            cardUIs[position - 1].SetCard(selectedCards[position - 1]);
         }
     }
 

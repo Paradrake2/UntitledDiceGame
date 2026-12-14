@@ -51,7 +51,17 @@ public class BattleCardManager : MonoBehaviour
 
     public void SetCard(int position, Card newCard)
     {
+        if (position < 1 || position > 6)
+        {
+            Debug.LogError("Invalid card position: " + position);
+            return;
+        }
+
         Card runtimeCard = NormalizeCardReference(newCard);
+        Card previousCard = GetSlotCard(position);
+        if (previousCard == runtimeCard) return;
+
+        previousCard?.RemovePlacement();
         SetSlotCard(position, runtimeCard);
     }
 
@@ -105,9 +115,9 @@ public class BattleCardManager : MonoBehaviour
             case 4: pos4Card = card; break;
             case 5: pos5Card = card; break;
             case 6: pos6Card = card; break;
-            default: Debug.LogError("Invalid card position: " + position); break;
+            default: Debug.LogError("Invalid card position: " + position); return;
         }
-        card.PlaceCard();
+        card?.PlaceCard();
     }
 
     private Card NormalizeCardReference(Card card)

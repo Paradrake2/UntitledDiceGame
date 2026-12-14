@@ -17,17 +17,147 @@ MonoBehaviour:
     enemies:
     - enemy: {fileID: 11400000, guid: c86b4ce92a0ff4b44a8ec929cfa0520b, type: 2}
       weight: 1
+    - enemy: {fileID: 11400000, guid: bf62e891415c1c243a4d8f2716906a4b, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 52aa6109e427b374187660f68c5273e0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: fd4a82dddf3ba314981dfa1ffc0fa6e5, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a28219e7cd32034479ff861a7872fd2e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: da21787679cabb54a967b01742207fff, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 00b22155409f6894bbf4629e0793af9b, type: 2}
+      weight: 1
   - tier: 2
-    enemies: []
+    enemies:
+    - enemy: {fileID: 11400000, guid: 20c063b1387d1d145a6b43dce4ecb4f7, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a0c07258812224740842aad07bfd817e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: ac846536aea521f4494d1d51c8261650, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 3765daffb465d7949a2181dc66921056, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9149082f0f87d76469c58291284bd869, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 0cefeb95dea30a640b50911f6a62d5cf, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 03d5e2eef2115a4479d6ccaa33854bcc, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 485b394d76866e04c860522a2d071dcd, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bbd8e4ceaec50654f8f543fb82e823d0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: fd4a82dddf3ba314981dfa1ffc0fa6e5, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bf62e891415c1c243a4d8f2716906a4b, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 52aa6109e427b374187660f68c5273e0, type: 2}
+      weight: 1
   - tier: 3
-    enemies: []
+    enemies:
+    - enemy: {fileID: 11400000, guid: 20c063b1387d1d145a6b43dce4ecb4f7, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a0c07258812224740842aad07bfd817e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: ac846536aea521f4494d1d51c8261650, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 3765daffb465d7949a2181dc66921056, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9149082f0f87d76469c58291284bd869, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 0cefeb95dea30a640b50911f6a62d5cf, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 03d5e2eef2115a4479d6ccaa33854bcc, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 485b394d76866e04c860522a2d071dcd, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bbd8e4ceaec50654f8f543fb82e823d0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 8f1b3183d150a664f9642492d6af962c, type: 2}
+      weight: 1
   - tier: 4
-    enemies: []
+    enemies:
+    - enemy: {fileID: 11400000, guid: 20c063b1387d1d145a6b43dce4ecb4f7, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a0c07258812224740842aad07bfd817e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: ac846536aea521f4494d1d51c8261650, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 3765daffb465d7949a2181dc66921056, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9149082f0f87d76469c58291284bd869, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 0cefeb95dea30a640b50911f6a62d5cf, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 03d5e2eef2115a4479d6ccaa33854bcc, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 485b394d76866e04c860522a2d071dcd, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bbd8e4ceaec50654f8f543fb82e823d0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 8f1b3183d150a664f9642492d6af962c, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9cebd232d363ef148946db71fc76564f, type: 2}
+      weight: 1
   - tier: 5
     enemies:
-    - enemy: {fileID: 11400000, guid: c86b4ce92a0ff4b44a8ec929cfa0520b, type: 2}
+    - enemy: {fileID: 11400000, guid: 20c063b1387d1d145a6b43dce4ecb4f7, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a0c07258812224740842aad07bfd817e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: ac846536aea521f4494d1d51c8261650, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 3765daffb465d7949a2181dc66921056, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9149082f0f87d76469c58291284bd869, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 0cefeb95dea30a640b50911f6a62d5cf, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 03d5e2eef2115a4479d6ccaa33854bcc, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 485b394d76866e04c860522a2d071dcd, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bbd8e4ceaec50654f8f543fb82e823d0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 8f1b3183d150a664f9642492d6af962c, type: 2}
       weight: 1
   - tier: 6
     enemies:
-    - enemy: {fileID: 11400000, guid: c86b4ce92a0ff4b44a8ec929cfa0520b, type: 2}
+    - enemy: {fileID: 11400000, guid: 20c063b1387d1d145a6b43dce4ecb4f7, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: a0c07258812224740842aad07bfd817e, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: ac846536aea521f4494d1d51c8261650, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 3765daffb465d7949a2181dc66921056, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 9149082f0f87d76469c58291284bd869, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 0cefeb95dea30a640b50911f6a62d5cf, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 03d5e2eef2115a4479d6ccaa33854bcc, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 485b394d76866e04c860522a2d071dcd, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 75a409314c4b6c94cb075926f05e6307, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: bbd8e4ceaec50654f8f543fb82e823d0, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: 8f1b3183d150a664f9642492d6af962c, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: da21787679cabb54a967b01742207fff, type: 2}
+      weight: 1
+    - enemy: {fileID: 11400000, guid: fd4a82dddf3ba314981dfa1ffc0fa6e5, type: 2}
       weight: 1
