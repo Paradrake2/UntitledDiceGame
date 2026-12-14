@@ -9,6 +9,12 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private TextMeshProUGUI shieldText;
     [SerializeField] private TextMeshProUGUI coinsText;
+
+    private void Start()
+    {
+        UpdateTexts();
+    }
+
     public void UpdateTexts()
     {
         if (player != null)

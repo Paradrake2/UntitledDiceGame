@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class DamageManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private static DamageManager _instance;
     public static DamageManager Instance
     {
@@ -56,15 +55,5 @@ public class DamageManager : MonoBehaviour
             baseDamage = Mathf.RoundToInt(baseDamage * (1 + UpgradeManager.Instance.GetTotalFloat(UpgradeType.PhysicalDamageBonus)));
         }
         return baseDamage;
-    }
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

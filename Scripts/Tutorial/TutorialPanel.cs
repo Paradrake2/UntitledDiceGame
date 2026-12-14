@@ -14,19 +14,19 @@ public class TutorialPanel : MonoBehaviour
     }
     public void NextPanel()
     {
-        tutorialManager.ShowNextPanel();
+        tutorialManager.selectedTutorial.ShowNextPanel();
         UpdatePageNumber();
     }
     public void PreviousPanel()
     {
-        tutorialManager.ShowPreviousPanel();
+        tutorialManager.selectedTutorial.ShowPreviousPanel();
         UpdatePageNumber();
     }
     private void UpdatePageNumber()
     {
         if (pageNumber != null && tutorialManager != null)
         {
-            pageNumber.text = (tutorialManager.currentPanelIndex + 1).ToString() + "/" + tutorialManager.tutorialPanels.Count.ToString();
+            pageNumber.text = (tutorialManager.selectedTutorial.currentPanelIndex + 1).ToString() + "/" + tutorialManager.selectedTutorial.tutorialPanels.Count.ToString();
         }
     }
 }

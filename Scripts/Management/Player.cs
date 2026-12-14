@@ -30,6 +30,12 @@ public class Player : MonoBehaviour
     public bool IsAlive => currentHealth > 0;
     public BattleCardManager CardManager => cardManager;
 
+    private void Awake()
+    {
+        currentHealth = maxHealth;
+        currentShield = 0;
+    }
+
     public void InitForBattle()
     {
         currentHealth = maxHealth;

@@ -1,0 +1,717 @@
+fileFormatVersion: 2
+guid: f4a8f5510b2f15b46830b2ddbc586b76
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7957059913173484910
+    second: rollbutton_0
+  - first:
+      213: 7740595714913365998
+    second: rollbutton_1
+  - first:
+      213: 6888186407165214041
+    second: rollbutton_2
+  - first:
+      213: 4739842646001278541
+    second: rollbutton_3
+  - first:
+      213: -801863342742955631
+    second: rollbutton_4
+  - first:
+      213: -5461111530885194110
+    second: rollbutton_5
+  - first:
+      213: -8745772201329913349
+    second: rollbutton_6
+  - first:
+      213: 5613391561973682222
+    second: rollbutton_7
+  - first:
+      213: 8700848551107315139
+    second: rollbutton_8
+  - first:
+      213: -7165413770590293174
+    second: rollbutton_9
+  - first:
+      213: 587562141499773223
+    second: rollbutton_10
+  - first:
+      213: 1439892220339127030
+    second: rollbutton_11
+  - first:
+      213: 3569614962539394670
+    second: rollbutton_12
+  - first:
+      213: 6052078423322081184
+    second: rollbutton_13
+  - first:
+      213: -3404783332630413823
+    second: rollbutton_14
+  - first:
+      213: 8622201330665876481
+    second: rollbutton_15
+  - first:
+      213: -4504342544221075926
+    second: rollbutton_16
+  - first:
+      213: 3092461902146581175
+    second: rollbutton_17
+  - first:
+      213: 2813904066290331640
+    second: rollbutton_18
+  - first:
+      213: 2144795114905208856
+    second: rollbutton_19
+  - first:
+      213: 384232536411580448
+    second: rollbutton_20
+  - first:
+      213: -2715043198080857821
+    second: rollbutton_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rollbutton_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 160
+        width: 973
+        height: 948
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a3bc2da28d29190800000000000000
+      internalID: -7957059913173484910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_1
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1209
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef62519ace1c6b60800000000000000
+      internalID: 7740595714913365998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_2
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 1204
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95db1c9ca01c79f50800000000000000
+      internalID: 6888186407165214041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_3
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1148
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e572616cd47c140800000000000000
+      internalID: 4739842646001278541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_4
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 1180
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1991669c9853fd4f0800000000000000
+      internalID: -801863342742955631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_5
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1183
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e5cc23ffb3634b0800000000000000
+      internalID: -5461111530885194110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_6
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1189
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf19e3d1586c0a680800000000000000
+      internalID: -8745772201329913349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_7
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1151
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20dd9472e5c6ed40800000000000000
+      internalID: 5613391561973682222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_8
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1148
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5493d78af9fb870800000000000000
+      internalID: 8700848551107315139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_9
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 1152
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a43f54fb3265f8c90800000000000000
+      internalID: -7165413770590293174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_10
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1096
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721df8797a0772800800000000000000
+      internalID: 587562141499773223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_11
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 170
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2892478568bf310800000000000000
+      internalID: 1439892220339127030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_12
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 158
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66741355e1d98130800000000000000
+      internalID: 3569614962539394670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_13
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 162
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a73beeb24d4df350800000000000000
+      internalID: 6052078423322081184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_14
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 167
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10eb4692997cfb0d0800000000000000
+      internalID: -3404783332630413823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_15
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 37
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c6d388d6638a770800000000000000
+      internalID: 8622201330665876481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_16
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 47
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a260601325c5d71c0800000000000000
+      internalID: -4504342544221075926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_17
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 23
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b230e627b1aaea20800000000000000
+      internalID: 3092461902146581175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_18
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 21
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff234fe6defc0720800000000000000
+      internalID: 2813904066290331640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_19
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 20
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8180beb1bc7d3cd10800000000000000
+      internalID: 2144795114905208856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_20
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 27
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028a5f3c471155500800000000000000
+      internalID: 384232536411580448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rollbutton_21
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 15
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329cc84a89a325ad0800000000000000
+      internalID: -2715043198080857821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6564543efa28bc64cbaa9aac3672b460
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rollbutton_0: -7957059913173484910
+      rollbutton_1: 7740595714913365998
+      rollbutton_10: 587562141499773223
+      rollbutton_11: 1439892220339127030
+      rollbutton_12: 3569614962539394670
+      rollbutton_13: 6052078423322081184
+      rollbutton_14: -3404783332630413823
+      rollbutton_15: 8622201330665876481
+      rollbutton_16: -4504342544221075926
+      rollbutton_17: 3092461902146581175
+      rollbutton_18: 2813904066290331640
+      rollbutton_19: 2144795114905208856
+      rollbutton_2: 6888186407165214041
+      rollbutton_20: 384232536411580448
+      rollbutton_21: -2715043198080857821
+      rollbutton_3: 4739842646001278541
+      rollbutton_4: -801863342742955631
+      rollbutton_5: -5461111530885194110
+      rollbutton_6: -8745772201329913349
+      rollbutton_7: 5613391561973682222
+      rollbutton_8: 8700848551107315139
+      rollbutton_9: -7165413770590293174
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
