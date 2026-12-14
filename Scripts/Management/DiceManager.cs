@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class DiceManager : MonoBehaviour
 {
+    public event Action<int> RerollDice;
     public static DiceManager Instance { get; private set; }
 
     public DiceManagerUI diceManagerUI;
@@ -29,9 +30,8 @@ public class DiceManager : MonoBehaviour
     private bool diceFinalized;
     private bool rollStartedThisTurn;
     private int secondaryDieValue;
-
-    public int DiceCount => diceValues != null ? diceValues.Length : diceCount;
     public int RerollsRemaining => rerollsRemaining;
+    public int DiceCount => diceValues != null ? diceValues.Length : diceCount;
     public bool DiceFinalized => diceFinalized;
     public bool CanRollThisTurn => !rollStartedThisTurn;
     /// <summary>The result of the most recent RollSecondaryDie() call. 0 if never rolled.</summary>
@@ -54,6 +54,7 @@ public class DiceManager : MonoBehaviour
     {
         rollStartedThisTurn = false;
         diceFinalized = false;
+        
     }
 
     /// <summary>Roll all dice fresh at the start of the player's turn.</summary>
@@ -71,6 +72,7 @@ public class DiceManager : MonoBehaviour
         rollStartedThisTurn = true;
         diceValues = new int[diceCount + extraDice];
         rerollsRemaining = rerollsPerTurn + extraRerolls;
+        RerollDice?.Invoke(rerollsRemaining);
         diceFinalized = false;
 
         for (int i = 0; i < diceValues.Length; i++)
@@ -86,7 +88,7 @@ public class DiceManager : MonoBehaviour
 
         diceValues[index] = RollSingle();
         rerollsRemaining--;
-        
+        RerollDice?.Invoke(rerollsRemaining);
         OnDieRerolled?.Invoke();
 
         if (rerollsRemaining <= 0)
