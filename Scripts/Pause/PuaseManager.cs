@@ -26,9 +26,10 @@ public class PuaseManager : MonoBehaviour
     public void QuitButton()
     {
         // save the current game state before quitting
-        InProgressGame.CreateFromCurrentState().SaveToPlayerPrefs();
+        CombatManager.Instance?.SaveProgress();
 
         // return to main menu
+        Time.timeScale = 1f;
         UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 }

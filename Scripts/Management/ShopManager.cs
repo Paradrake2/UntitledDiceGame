@@ -31,14 +31,12 @@ public class ShopManager : MonoBehaviour
     public void CloseShop()
     {
         OnShopOpened?.Invoke(false);
-        OnShopClosed?.Invoke();
-        Debug.Log("Shop closed. Starting next battle...");
-        // Start the next battle after all shop-close subscribers (e.g. FinalizeCardSelection) have run.
     }
     public void RunShop(bool isOpened)
     {
         //shopUI.gameObject.SetActive(isOpened);
-        if (!isOpened)
+        if (!isOpened && CombatManager.Instance != null &&
+            CombatManager.Instance.IsInShop && !CombatManager.Instance.HasRunEnded)
         {
             // Shop is closing, finalize card selection
             OnShopClosed?.Invoke();
@@ -64,6 +62,8 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
+        if (!card.CanUpgrade()) return;
+
         int upgradeCost = card.GetUpgradeCost();
         if (player.Coins >= upgradeCost)
         {
@@ -85,7 +85,7 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        int purchaseCost = card.BaseShopCost;
+        int purchaseCost = card.GetShopCost();
         if (player.Coins >= purchaseCost)
         {
             player.SpendCoins(purchaseCost);
@@ -173,9 +173,5 @@ public class ShopManager : MonoBehaviour
         
         return new Card[0]; // Return an empty array if no cards are available for purchase
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        OnShopOpened?.Invoke(true); // open shop at start of game so player can select starting cards
-    }
+    // CombatManager opens the initial shop after run initialization or save loading.
 }

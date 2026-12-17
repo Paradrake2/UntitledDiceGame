@@ -16,7 +16,7 @@ public class ShopUpgradeCardUI : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void Instantiate(Card card)
     {
         shopUpgradeCard.SetCard(card);
-        priceText.text = card.GetUpgradeCost().ToString();
+        priceText.text = card.CanUpgrade() ? card.GetUpgradeCost().ToString() : "MAX";
         icon.sprite = card.CardSprite;
     }
     public void Refresh()
@@ -24,7 +24,7 @@ public class ShopUpgradeCardUI : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Card card = shopUpgradeCard.GetCard();
         if (card != null)
         {
-            priceText.text = card.GetUpgradeCost().ToString();
+            priceText.text = card.CanUpgrade() ? card.GetUpgradeCost().ToString() : "MAX";
             icon.sprite = card.CardSprite;
             ShopDescription.Instance.UpdateDescription(card);
         }

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
@@ -18,7 +19,13 @@ public class CombatManager : MonoBehaviour
     private int turnNumber;
     private bool battleActive;
     private int enemiesDefeated;
+    private bool runStarted;
+    private bool runEnded;
     [SerializeField] private int gemsPerEnemy = 5;
+
+    public int EnemiesDefeated => enemiesDefeated;
+    public bool HasRunEnded => runEnded;
+    public bool IsInShop => !battleActive;
 
     public event Action<int> PlayerDamageTaken;
     public event Action<int> PlayerHealingReceived;
@@ -59,8 +66,9 @@ public class CombatManager : MonoBehaviour
     }
     public void StartBattle(int stage)
     {
+        if (runEnded) return;
+        runStarted = true;
         currentStage = stage;
-        enemiesDefeated = 0;
         currentEnemy = DetermineEnemy();
         currentEnemy.ModifyStats(currentStage);
         currentEnemy.InitForBattle();
@@ -128,7 +136,7 @@ public class CombatManager : MonoBehaviour
         NewTurnStarted?.Invoke(turnNumber);
         var ctx = new StatusEffectContext(player, currentEnemy, isPlayerEffect: true);
 
-        if (player.StatusEffects.ConsumeSkipTurn())
+        if (player.StatusEffects.ConsumeSkipTurn(ctx))
             yield break;
 
         player.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, ctx);
@@ -168,7 +176,7 @@ public class CombatManager : MonoBehaviour
         diceManager.diceManagerUI.ClearDiceUI(); // clear dice
         var ctx = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
 
-        if (currentEnemy.StatusEffects.ConsumeSkipTurn())
+        if (currentEnemy.StatusEffects.ConsumeSkipTurn(ctx))
         {
             yield return null;
             yield break;
@@ -206,12 +214,14 @@ public class CombatManager : MonoBehaviour
     }
     private IEnumerator EnemyPhysicalAttacks()
     {
+        var statusContext = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
         for (int i = 0; i < currentEnemy.EnemyStats.physicalAttackAmount; i++)
         {
             EnemyPhysicalAttack?.Invoke();
             int damage = currentEnemy.EnemyStats.physicalAttackDamage;
             var dcontext = new DamageContext(damage, false, currentEnemy.CurrentShield > 0, currentEnemy, player, index: i);
             currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.DealingDamage, null, dcontext);
+            dcontext.Amount = currentEnemy.StatusEffects.ModifyOutgoingDamage(dcontext.Amount, false, statusContext);
             int damageTaken = player.TakeDamage(dcontext.Amount, false);
             var pcontext = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: damage, damageTaken: damageTaken, isMagic: false);
             currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.OnDamageDealt, pcontext, dcontext);
@@ -226,13 +236,15 @@ public class CombatManager : MonoBehaviour
 
     private IEnumerator EnemyMagicAttacks()
     {
+        var statusContext = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
         for (int i = 0; i < currentEnemy.EnemyStats.magicalAttackAmount; i++)
         {
             EnemyMagicalAttack?.Invoke();
             int damage = currentEnemy.EnemyStats.magicalAttackDamage;
             Debug.Log("Enemy magic damage: " + damage);
-            var dcontext = new DamageContext(damage, false, currentEnemy.CurrentShield > 0, currentEnemy, player, index: i);
+            var dcontext = new DamageContext(damage, true, currentEnemy.CurrentShield > 0, currentEnemy, player, index: i);
             currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.DealingDamage, null, dcontext);
+            dcontext.Amount = currentEnemy.StatusEffects.ModifyOutgoingDamage(dcontext.Amount, true, statusContext);
             int damageTaken = player.TakeDamage(dcontext.Amount, true);
             
             var mcontext = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: damage, damageTaken: damageTaken, isMagic: true);
@@ -255,6 +267,7 @@ public class CombatManager : MonoBehaviour
 
     private void OnPlayerLost()
     {
+        if (runEnded) return;
         if (player.TryRevive())
         {
             // Player had a revive charge — restore health and continue the run.
@@ -264,18 +277,22 @@ public class CombatManager : MonoBehaviour
             return;
         }
 
-        // No revives left — award gems based on performance.
+        // Pay once for the whole run, then invalidate the completed run's save.
+        runEnded = true;
+        battleActive = false;
         int gemsEarned = enemiesDefeated * gemsPerEnemy;
         if (UpgradeManager.Instance != null)
             UpgradeManager.Instance.AddGems(gemsEarned);
 
-        battleActive = false;
+        InProgressGame.ClearSave();
         RunEnded?.Invoke();
-        EndBattle();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void EndBattle()
     {
+        battleActive = false;
         var ctx = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
         currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.EndOfBattle, ctx);
         diceManager.diceManagerUI.ClearDiceUI();
@@ -299,13 +316,52 @@ public class CombatManager : MonoBehaviour
         currentEnemy = EnemySelector.Instance.DetermineEnemy(currentStage);
         return currentEnemy;
     }
-    public void Start()
+    private IEnumerator Start()
     {
-        //StartBattle(currentStage);
+        // Let card managers finish creating their runtime cards before restoring
+        // saved slots or presenting the initial loadout.
+        yield return null;
+        player.InitForRun();
+        InProgressGame savedGame = InProgressGame.LoadFromPlayerPrefs();
+        runStarted = true;
+        if (savedGame != null)
+        {
+            savedGame.LoadGame();
+            if (!savedGame.IsShopSave)
+            {
+                ResumeBattleFromSave();
+                yield break;
+            }
+        }
+        else
+        {
+            currentStage = 0;
+            enemiesDefeated = 0;
+        }
+
+        ShopManager.Instance.OpenShop();
+    }
+
+    public void SetEnemiesDefeated(int count)
+    {
+        enemiesDefeated = Mathf.Max(0, count);
+    }
+
+    public void SaveProgress()
+    {
+        if (runStarted && !runEnded)
+            InProgressGame.CreateFromCurrentState().SaveToPlayerPrefs();
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveProgress();
     }
 
     public void ResumeBattleFromSave()
     {
+        if (runEnded) return;
+        runStarted = true;
         if (currentEnemy == null)
         {
             currentEnemy = DetermineEnemy();
@@ -317,6 +373,9 @@ public class CombatManager : MonoBehaviour
         }
 
         battleActive = true;
+        // Hiding the shop during a restored battle must not advance the stage.
+        ShopManager.OnShopOpened?.Invoke(false);
+        EnemySelected?.Invoke(currentEnemy);
         enemyUI?.SetEnemy(currentEnemy);
         playerUI?.UpdateTexts();
         cardManagerUI?.RefreshUI();

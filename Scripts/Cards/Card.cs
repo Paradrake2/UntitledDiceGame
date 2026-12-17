@@ -61,7 +61,8 @@ public abstract class Card : ScriptableObject
     public Color Line2Color => line2Color;
     public Color Line3Color => line3Color;
     public int UpgradeLevel => upgradeLevel;
-    public int MaxUpgradeLevel => maxUpgradeLevel;
+    public int MaxUpgradeLevel => maxUpgradeLevel + (UpgradeManager.Instance != null
+        ? UpgradeManager.Instance.GetTotalInt(UpgradeType.MaxUpgradeLevel) : 0);
     public bool IsUnlockedByDefault => isUnlockedByDefault;
     public int BaseUpgradeCost => baseUpgradeCost;
     public int BaseShopCost => baseShopCost;
@@ -83,7 +84,13 @@ public abstract class Card : ScriptableObject
 
     public virtual int GetUpgradeCost()
     {
-        return baseUpgradeCost * (upgradeLevel + 1);
+        int cost = baseUpgradeCost * (upgradeLevel + 1);
+        return UpgradeManager.Instance != null ? UpgradeManager.Instance.GetDiscountedShopCost(cost) : cost;
+    }
+
+    public int GetShopCost()
+    {
+        return UpgradeManager.Instance != null ? UpgradeManager.Instance.GetDiscountedShopCost(baseShopCost) : baseShopCost;
     }
 
     public virtual Card CloneCard()
@@ -96,7 +103,7 @@ public abstract class Card : ScriptableObject
 
     public void UpgradeCard()
     {
-        if (upgradeLevel < maxUpgradeLevel)
+        if (CanUpgrade())
         {
             upgradeLevel++;
         }
@@ -107,7 +114,12 @@ public abstract class Card : ScriptableObject
     }
     public bool CanUpgrade()
     {
-        return upgradeLevel < maxUpgradeLevel;
+        return upgradeLevel < MaxUpgradeLevel;
+    }
+
+    public void RestoreUpgradeLevel(int level)
+    {
+        upgradeLevel = Mathf.Clamp(level, 0, MaxUpgradeLevel);
     }
     public bool CanPlace()
     {
@@ -137,6 +149,6 @@ public abstract class Card : ScriptableObject
     }
     public bool IsMaxLevel()
     {
-        return upgradeLevel >= maxUpgradeLevel;
+        return upgradeLevel >= MaxUpgradeLevel;
     }
 }

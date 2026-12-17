@@ -12,7 +12,7 @@ public enum UpgradeType
     GemsBonus,            // extra gems added per run completion
     HealthRegen,          // percentage of health restored at the start of each turn
     ShieldRegen,          // flat shield restored at the start of each turn
-    MaxUpgradeLevel,        // increases the maximum level of upgrades that can be purchased
+    MaxUpgradeLevel,        // increases the maximum level of each card
     StartingCoins,          // increases the amount of coins the player starts with at the beginning of a run
     DiceCombinationBonus,    // increases dice combination effectiveness (e.g., doubles, triples, etc.)
     PhysicalDamageBonus,      // percentage increase to physical damage dealt

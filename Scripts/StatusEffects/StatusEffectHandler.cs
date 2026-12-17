@@ -97,16 +97,19 @@ public class StatusEffectHandler
         return damage;
     }
     /// <summary>
-    /// Returns true and removes the effect if a SkipTurn effect is active.
+    /// Returns true and consumes one remaining skip if a SkipTurn effect is active.
     /// Call at the very start of a turn to check whether it should be skipped.
     /// </summary>
-    public bool ConsumeSkipTurn()
+    public bool ConsumeSkipTurn(StatusEffectContext ctx)
     {
         for (int i = 0; i < activeEffects.Count; i++)
         {
-            if (activeEffects[i].Effect.Trigger == StatusEffectTrigger.SkipTurn)
+            StatusEffectInstance instance = activeEffects[i];
+            if (instance.Effect.Trigger == StatusEffectTrigger.SkipTurn)
             {
-                activeEffects.RemoveAt(i);
+                if (instance.DecrementDuration())
+                    activeEffects.RemoveAt(i);
+                CombatManager.Instance?.NotifyStatusEffectTriggered(instance.Effect, ctx.IsPlayerEffect);
                 return true;
             }
         }

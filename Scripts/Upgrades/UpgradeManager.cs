@@ -31,7 +31,7 @@ public class UpgradeManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        //Load(); // REMEMBER TO UNCOMMENT THIS WHEN YOU WANT TO LOAD DATA FROM PLAYERPREFS
+        Load();
     }
 
     // ── Querying ──────────────────────────────────────────────────────────────
@@ -43,6 +43,7 @@ public class UpgradeManager : MonoBehaviour
 
     public bool CanPurchase(Upgrade upgrade)
     {
+        if (upgrade == null) return false;
         int level = GetLevel(upgrade);
         return level < upgrade.MaxLevel && gems >= upgrade.GemCostForNextLevel(level);
     }
@@ -54,9 +55,10 @@ public class UpgradeManager : MonoBehaviour
     public int GetTotalInt(UpgradeType type)
     {
         int total = 0;
+        if (availableUpgrades == null) return total;
         foreach (Upgrade upgrade in availableUpgrades)
         {
-            if (upgrade.UpgradeType == type)
+            if (upgrade != null && upgrade.UpgradeType == type)
                 total += Mathf.RoundToInt(upgrade.ValuePerLevel * GetLevel(upgrade));
         }
         return total;
@@ -68,12 +70,19 @@ public class UpgradeManager : MonoBehaviour
     public float GetTotalFloat(UpgradeType type)
     {
         float total = 0f;
+        if (availableUpgrades == null) return total;
         foreach (Upgrade upgrade in availableUpgrades)
         {
-            if (upgrade.UpgradeType == type)
+            if (upgrade != null && upgrade.UpgradeType == type)
                 total += upgrade.ValuePerLevel * GetLevel(upgrade);
         }
         return total;
+    }
+
+    public int GetDiscountedShopCost(int baseCost)
+    {
+        float discount = Mathf.Clamp01(GetTotalFloat(UpgradeType.ShopDiscount));
+        return Mathf.Max(0, Mathf.CeilToInt(baseCost * (1f - discount)));
     }
 
     // ── Purchasing ────────────────────────────────────────────────────────────
@@ -111,12 +120,13 @@ public class UpgradeManager : MonoBehaviour
 
     private void Load()
     {
-        gems = PlayerPrefs.GetInt("Gems", 100000);
+        gems = Mathf.Max(0, PlayerPrefs.GetInt("Gems", gems));
         purchasedLevels.Clear();
         if (availableUpgrades == null) return;
         foreach (Upgrade upgrade in availableUpgrades)
         {
-            int level = PlayerPrefs.GetInt("Upgrade_" + upgrade.UpgradeName, 0);
+            if (upgrade == null) continue;
+            int level = Mathf.Clamp(PlayerPrefs.GetInt("Upgrade_" + upgrade.UpgradeName, 0), 0, upgrade.MaxLevel);
             if (level > 0)
                 purchasedLevels[upgrade.UpgradeName] = level;
         }

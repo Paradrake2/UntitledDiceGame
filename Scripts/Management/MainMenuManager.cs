@@ -22,6 +22,7 @@ public class MainMenuManager : MonoBehaviour
     public void StartGame()
     {
         InProgressGame.ClearSave();
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Game");
     }
 
@@ -32,6 +33,7 @@ public class MainMenuManager : MonoBehaviour
             return;
         }
 
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Game");
     }
 
@@ -53,16 +55,6 @@ public class MainMenuManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         RefreshContinueButton();
-
-        if (scene.name == "Game" && InProgressGame.HasSave())
-        {
-            InProgressGame loadedGame = InProgressGame.LoadFromPlayerPrefs();
-            if (loadedGame != null)
-            {
-                loadedGame.LoadGame();
-                CombatManager.Instance?.ResumeBattleFromSave();
-            }
-        }
     }
 
     private void RefreshContinueButton()
@@ -70,14 +62,6 @@ public class MainMenuManager : MonoBehaviour
         if (ContinueGameButton != null)
         {
             ContinueGameButton.SetActive(InProgressGame.HasSave());
-        }
-    }
-
-    private void OnApplicationQuit()
-    {
-        if (CombatManager.Instance != null)
-        {
-            InProgressGame.CreateFromCurrentState().SaveToPlayerPrefs();
         }
     }
 }

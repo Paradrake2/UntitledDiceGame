@@ -13,7 +13,7 @@ public class ShopBuyCardUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         if (icon != null && card != null && card.CardSprite != null)
             icon.sprite = card.CardSprite;
-        costText.text = card.BaseShopCost.ToString();
+        costText.text = card.GetShopCost().ToString();
     }
 
     public void OnPointerEnter(PointerEventData eventData)

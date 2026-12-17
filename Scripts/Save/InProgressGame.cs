@@ -23,6 +23,13 @@ public class InProgressGame
     public int currentPlayerHealth;
     public int currentPlayerShield;
     public int currentRevivesRemaining;
+    public int saveVersion;
+    public int enemiesDefeated;
+    public bool inShop;
+    public int[] ownedCardLevels;
+
+    // Older saves did not distinguish shops from battles.
+    public bool IsShopSave => saveVersion > 0 ? inShop : currentEnemyHealth <= 0;
 
     public InProgressGame(int currentCoins, int currentStage, string[] ownedCardNames, string index1, string index2, string index3, string index4, string index5, string index6, string currentEnemyName, int currentTurn, int currentEnemyHealth, int currentEnemyShield, int currentPlayerHealth, int currentPlayerShield, int currentRevivesRemaining)
     {
@@ -55,9 +62,11 @@ public class InProgressGame
 
         Card[] runCards = battleCardManager != null ? battleCardManager.GetRunCards() : new Card[0];
         string[] ownedCardNames = new string[runCards.Length];
+        int[] ownedCardLevels = new int[runCards.Length];
         for (int i = 0; i < runCards.Length; i++)
         {
             ownedCardNames[i] = runCards[i] != null ? runCards[i].name : string.Empty;
+            ownedCardLevels[i] = runCards[i] != null ? runCards[i].UpgradeLevel : 0;
         }
 
         string currentEnemyName = combatManager != null && combatManager.GetCurrentEnemy() != null ? combatManager.GetCurrentEnemy().name : string.Empty;
@@ -84,11 +93,18 @@ public class InProgressGame
             enemyShield,
             playerHealth,
             playerShield,
-            revivesRemaining);
+            revivesRemaining)
+        {
+            saveVersion = 1,
+            enemiesDefeated = combatManager != null ? combatManager.EnemiesDefeated : 0,
+            inShop = combatManager == null || combatManager.IsInShop,
+            ownedCardLevels = ownedCardLevels
+        };
     }
 
     public void SaveToPlayerPrefs()
     {
+        if (CombatManager.Instance != null && CombatManager.Instance.HasRunEnded) return;
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
         PlayerPrefs.Save();
     }
@@ -125,6 +141,7 @@ public class InProgressGame
         Player player = GameObject.FindAnyObjectByType<Player>();
         if (player != null)
         {
+            player.InitForRun();
             player.SetCoins(currentCoins);
             player.SetCurrentHealth(currentPlayerHealth);
             player.SetCurrentShield(currentPlayerShield);
@@ -135,17 +152,28 @@ public class InProgressGame
         {
             CombatManager.Instance.SetCurrentStage(currentStage);
             CombatManager.Instance.SetTurnNumber(currentTurn);
-            CombatManager.Instance.SetCurrentEnemy(ResolveEnemy(currentEnemyName));
-            if (CombatManager.Instance.GetCurrentEnemy() != null)
+            int defeatedCount = saveVersion > 0 ? enemiesDefeated : Mathf.Max(0, currentStage - (IsShopSave ? 0 : 1));
+            CombatManager.Instance.SetEnemiesDefeated(defeatedCount);
+            Enemy enemy = IsShopSave ? null : ResolveEnemy(currentEnemyName);
+            if (enemy != null)
             {
-                CombatManager.Instance.GetCurrentEnemy().SetCurrentHealth(currentEnemyHealth);
-                CombatManager.Instance.GetCurrentEnemy().SetCurrentShield(currentEnemyShield);
+                enemy.ModifyStats(currentStage);
+                enemy.InitForBattle();
+                enemy.SetCurrentHealth(currentEnemyHealth);
+                enemy.SetCurrentShield(currentEnemyShield);
             }
+            CombatManager.Instance.SetCurrentEnemy(enemy);
         }
 
         if (BattleCardManager.Instance != null)
         {
             BattleCardManager.Instance.runCards = ResolveRunCards(ownedCardNames);
+            if (ownedCardLevels != null)
+            {
+                Card[] cards = BattleCardManager.Instance.runCards;
+                for (int i = 0; i < cards.Length && i < ownedCardLevels.Length; i++)
+                    cards[i]?.RestoreUpgradeLevel(ownedCardLevels[i]);
+            }
             BattleCardManager.Instance.SetCard(1, ResolveCardByName(index1));
             BattleCardManager.Instance.SetCard(2, ResolveCardByName(index2));
             BattleCardManager.Instance.SetCard(3, ResolveCardByName(index3));
@@ -238,9 +266,10 @@ public class InProgressGame
             return null;
         }
 
-        foreach (Enemy enemy in Resources.FindObjectsOfTypeAll<Enemy>())
+        string templateName = enemyName.Replace("(Clone)", string.Empty).Trim();
+        foreach (Enemy enemy in Resources.LoadAll<Enemy>("Enemies"))
         {
-            if (enemy != null && enemy.name == enemyName)
+            if (enemy != null && enemy.name == templateName)
             {
                 return UnityEngine.Object.Instantiate(enemy);
             }

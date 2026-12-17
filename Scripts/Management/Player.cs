@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
     private int revivesRemaining;
     private float healthRegen;
     private int shieldRegen;
+    private bool runInitialized;
 
     public StatusEffectHandler StatusEffects => statusEffects;
     public int OutgoingDamageBonus => outgoingDamageBonus;
@@ -36,18 +37,42 @@ public class Player : MonoBehaviour
         currentShield = 0;
     }
 
+    // Run bonuses are granted once. Loading a save then restores the saved
+    // coin balance and remaining revive charges over these initial values.
+    public void InitForRun()
+    {
+        if (runInitialized) return;
+        runInitialized = true;
+
+        if (UpgradeManager.Instance != null)
+        {
+            maxHealth += UpgradeManager.Instance.GetTotalInt(UpgradeType.HealthBonus);
+            coins += UpgradeManager.Instance.GetTotalInt(UpgradeType.StartingCoins);
+            revivesRemaining = UpgradeManager.Instance.GetTotalInt(UpgradeType.Revive);
+        }
+
+        RefreshUpgradeStats();
+        currentHealth = maxHealth;
+        currentShield = 0;
+        playerUI?.UpdateTexts();
+    }
+
     public void InitForBattle()
     {
+        InitForRun();
+        RefreshUpgradeStats();
         currentHealth = maxHealth;
         currentShield = 0;
         statusEffects.Clear();
+    }
 
+    private void RefreshUpgradeStats()
+    {
         if (UpgradeManager.Instance != null)
         {
             outgoingDamageBonus = UpgradeManager.Instance.GetTotalInt(UpgradeType.OutgoingDamageBonus); // this should be applied in DamageManager when calculating damage, not here. Temporary changes and all that
             damageReduction     = UpgradeManager.Instance.GetTotalInt(UpgradeType.DamageReduction);
             coinBonus           = UpgradeManager.Instance.GetTotalInt(UpgradeType.CoinBonus);
-            revivesRemaining    = UpgradeManager.Instance.GetTotalInt(UpgradeType.Revive);
             healthRegen         = UpgradeManager.Instance.GetTotalFloat(UpgradeType.HealthRegen);
             shieldRegen         = UpgradeManager.Instance.GetTotalInt(UpgradeType.ShieldRegen);
         }
