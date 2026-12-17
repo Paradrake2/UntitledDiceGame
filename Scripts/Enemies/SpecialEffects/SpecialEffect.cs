@@ -23,7 +23,7 @@ public abstract class SpecialEffect : ScriptableObject
     [SerializeField] protected int turnThreshold = 1;
     public string EffectName => effectName;
     public string EffectDescription => effectDescription;
-    public bool ShouldTrigger(SpecialEffectTrigger checkTrigger, int turnNumber, bool bypassTurnThreshold = false)
+    public virtual bool ShouldTrigger(SpecialEffectTrigger checkTrigger, int turnNumber, bool bypassTurnThreshold = false)
     {
         if (trigger != checkTrigger) return false;
         if (bypassTurnThreshold) return true; // bypass turn threshold check if explicitly requested
@@ -39,4 +39,9 @@ public abstract class SpecialEffect : ScriptableObject
     public virtual void ModifyEnemyHealing(Enemy enemy, int amount) { }
     public virtual bool TryNegateDebuff(SpecialEffectContext context) { return false; }
     public virtual void ResetRuntimeState() { }
+    public string CaptureRuntimeState() => JsonUtility.ToJson(this);
+    public void RestoreRuntimeState(string state)
+    {
+        if (!string.IsNullOrEmpty(state)) JsonUtility.FromJsonOverwrite(state, this);
+    }
 }

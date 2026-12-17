@@ -76,6 +76,7 @@ public class AchievementManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         RefreshSubscriptions();
+        GrantUnlockedRewards();
     }
 
     private void SubscribeToEvents()
@@ -286,6 +287,9 @@ public class AchievementManager : MonoBehaviour
     private void Unlock(Achievement achievement)
     {
         unlockedIds.Add(achievement.AchievementId);
+        achievement.SetUnlocked(true);
+        if (achievement.CardToUnlock != null)
+            CardManager.Instance?.UnlockCard(achievement.CardToUnlock);
         PlayerPrefs.SetInt(SavePrefix + achievement.AchievementId, 1);
         PlayerPrefs.Save();
         Debug.Log($"[Achievements] Unlocked: {achievement.DisplayName}");
@@ -297,6 +301,52 @@ public class AchievementManager : MonoBehaviour
     public bool IsUnlocked(Achievement achievement)
         => achievement != null && unlockedIds.Contains(achievement.AchievementId);
 
+    public void GrantUnlockedRewards()
+    {
+        if (achievements == null || CardManager.Instance == null) return;
+        foreach (Achievement achievement in achievements)
+            if (IsUnlocked(achievement) && achievement.CardToUnlock != null)
+                CardManager.Instance.UnlockCard(achievement.CardToUnlock);
+    }
+
+    public void BeginRun()
+    {
+        stats.ResetPerRun();
+        stats.ResetPerBattle();
+        stats.ResetPerStage();
+        stats.ResetPerTurn();
+        ResetConditionStates();
+    }
+
+    public string CaptureRuntimeState()
+    {
+        var states = new List<AchievementConditionSave>();
+        if (achievements != null)
+            foreach (var achievement in achievements)
+                if (achievement != null && achievement.Condition != null)
+                    states.Add(new AchievementConditionSave { id = achievement.AchievementId,
+                        state = achievement.Condition.CaptureState() });
+        return JsonUtility.ToJson(new AchievementRuntimeSave { stats = stats, conditions = states.ToArray() });
+    }
+
+    public void RestoreRuntimeState(string json)
+    {
+        if (string.IsNullOrEmpty(json)) return;
+        AchievementRuntimeSave saved = JsonUtility.FromJson<AchievementRuntimeSave>(json);
+        if (saved?.stats != null) JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(saved.stats), stats);
+        if (saved?.conditions == null || achievements == null) return;
+        foreach (var entry in saved.conditions)
+        {
+            var achievement = Array.Find(achievements, a => a != null && a.AchievementId == entry.id);
+            achievement?.Condition?.RestoreState(entry.state, stats);
+        }
+    }
+
+    [Serializable]
+    private class AchievementRuntimeSave { public AchievementStats stats; public AchievementConditionSave[] conditions; }
+    [Serializable]
+    private class AchievementConditionSave { public string id; public string state; }
+
     // ── Persistence ───────────────────────────────────────────────────────────
 
     private void LoadUnlocks()
@@ -305,7 +355,9 @@ public class AchievementManager : MonoBehaviour
         foreach (Achievement a in achievements)
         {
             if (a == null) continue;
-            if (PlayerPrefs.GetInt(SavePrefix + a.AchievementId, 0) == 1)
+            bool unlocked = PlayerPrefs.GetInt(SavePrefix + a.AchievementId, 0) == 1;
+            a.SetUnlocked(unlocked);
+            if (unlocked)
                 unlockedIds.Add(a.AchievementId);
         }
     }

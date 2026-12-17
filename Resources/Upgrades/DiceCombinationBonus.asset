@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DiceCombinationBonus
   m_EditorClassIdentifier: 
   upgradeName: DiceCombinationBonus
-  description: 
+  description: Each level strengthens the bonus above a dice combination's normal 1x effect by 25%
   icon: {fileID: 21300000, guid: 96ce6452c4335e35b08dda7ff8b4605a, type: 3}
   upgradeType: 14
   maxLevel: 4

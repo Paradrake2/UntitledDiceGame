@@ -2,6 +2,14 @@ using System.Collections;
 using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
+
+public enum BattlePhase
+{
+    Shop, PlayerStart, AwaitDice, PlayerTrait, PlayerCards, PlayerEnd,
+    EnemyStart, EnemyPhysical, EnemyMagic, EnemyHeal, EnemyShield,
+    EnemyEndTrait, EnemyAfterTurns, EnemyEndStatus, EnemyGrowth
+}
+
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager Instance { get; private set; }
@@ -21,11 +29,19 @@ public class CombatManager : MonoBehaviour
     private int enemiesDefeated;
     private bool runStarted;
     private bool runEnded;
+    private bool battleEnded;
+    private bool showBattleIntro;
+    private BattlePhase phase = BattlePhase.Shop;
+    private int nextActionIndex;
+    private Coroutine battleRoutine;
     [SerializeField] private int gemsPerEnemy = 5;
 
     public int EnemiesDefeated => enemiesDefeated;
     public bool HasRunEnded => runEnded;
     public bool IsInShop => !battleActive;
+    public BattlePhase Phase => phase;
+    public int NextActionIndex => nextActionIndex;
+    public bool CanInteractWithDice => battleActive && phase == BattlePhase.AwaitDice;
 
     public event Action<int> PlayerDamageTaken;
     public event Action<int> PlayerHealingReceived;
@@ -78,6 +94,10 @@ public class CombatManager : MonoBehaviour
         turnNumber = 0;
         EnemySelected?.Invoke(currentEnemy);
         battleActive = true;
+        battleEnded = false;
+        phase = BattlePhase.PlayerStart;
+        nextActionIndex = 0;
+        showBattleIntro = true;
 
         enemyUI.SetEnemy(currentEnemy);
         var context = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
@@ -85,7 +105,8 @@ public class CombatManager : MonoBehaviour
         
         
         BattleStarted?.Invoke();
-        StartCoroutine(BattleLoop());
+        if (battleRoutine != null) StopCoroutine(battleRoutine);
+        battleRoutine = StartCoroutine(BattleLoop());
     }
 
     /// <summary>Called by ShopManager after the shop closes to advance to the next stage.</summary>
@@ -98,168 +119,156 @@ public class CombatManager : MonoBehaviour
     private IEnumerator BattleLoop()
     {
         cardManagerUI?.RefreshUI();
-        if (currentEnemy.SpecialEffect != null)
+        var animations = AnimationManager.TryGetInstance();
+        if (showBattleIntro && currentEnemy.SpecialEffect != null && animations != null)
         {
+            showBattleIntro = false;
             bool animationFinished = false;
             void OnSpecialEffectAnimationCompleted()
             {
                 animationFinished = true;
-                AnimationManager.Instance.SpecialEffectAnimationCompleted -= OnSpecialEffectAnimationCompleted;
+                animations.SpecialEffectAnimationCompleted -= OnSpecialEffectAnimationCompleted;
             }
 
-            AnimationManager.Instance.SpecialEffectAnimationCompleted += OnSpecialEffectAnimationCompleted;
-            AnimationManager.Instance.InvokeSpecialEffectAnimationStarted(true);
+            animations.SpecialEffectAnimationCompleted += OnSpecialEffectAnimationCompleted;
+            animations.InvokeSpecialEffectAnimationStarted(true);
             yield return new WaitUntil(() => animationFinished);
         }
         while (battleActive)
         {
-            yield return StartCoroutine(RunPlayerTurn());
-
-            if (!currentEnemy.IsAlive)
+            if (Time.timeScale <= 0f)
             {
-                OnPlayerWon();
-                yield break;
+                yield return null;
+                continue;
             }
-
-            yield return StartCoroutine(RunEnemyTurn());
-
             if (!player.IsAlive)
             {
                 OnPlayerLost();
-                yield break;
+                continue;
             }
+            if (!currentEnemy.IsAlive)
+            {
+                OnPlayerWon();
+                continue;
+            }
+            // Each step commits its next phase/cursor before yielding. Saves
+            // taken while paused therefore never replay a completed action.
+            object delay = AdvanceCombat();
+            if (battleActive) yield return delay;
         }
     }
-    
-    private IEnumerator RunPlayerTurn()
+
+    private object AdvanceCombat()
     {
-        NewTurnStarted?.Invoke(turnNumber);
-        var ctx = new StatusEffectContext(player, currentEnemy, isPlayerEffect: true);
-
-        if (player.StatusEffects.ConsumeSkipTurn(ctx))
-            yield break;
-
-        player.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, ctx);
-        player.RegenerateHealth();
+        var playerContext = new StatusEffectContext(player, currentEnemy, true);
+        var enemyContext = new StatusEffectContext(player, currentEnemy, false);
+        var traitContext = new SpecialEffectContext(currentEnemy, player, turnNumber, 0, 0, false);
+        switch (phase)
+        {
+            case BattlePhase.PlayerStart:
+                phase = BattlePhase.AwaitDice;
+                nextActionIndex = 0;
+                NewTurnStarted?.Invoke(turnNumber);
+                if (player.StatusEffects.ConsumeSkipTurn(playerContext)) { phase = BattlePhase.EnemyStart; break; }
+                player.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, playerContext);
+                if (!player.IsAlive) break;
+                player.RegenerateHealth();
+                diceManager.ResetTurnRollState();
+                diceManager.StartRoll();
+                break;
+            case BattlePhase.AwaitDice:
+                if (diceManager.DiceFinalized) phase = BattlePhase.PlayerTrait;
+                break;
+            case BattlePhase.PlayerTrait:
+                phase = BattlePhase.PlayerCards;
+                currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.PlayerTurn, traitContext);
+                break;
+            case BattlePhase.PlayerCards:
+                int[] values = diceManager.GetValues();
+                if (nextActionIndex >= values.Length) { phase = BattlePhase.PlayerEnd; break; }
+                int value = values[nextActionIndex++];
+                cardManager.PlayCard(value, currentEnemy, player, diceManager.GetMultiplierForValue(value));
+                enemyUI.UpdateTexts();
+                return new WaitForSeconds(1f);
+            case BattlePhase.PlayerEnd:
+                phase = BattlePhase.EnemyStart;
+                player.StatusEffects.RemoveEffectsThatExpireAtTurnEnd(true);
+                player.StatusEffects.TriggerEffects(StatusEffectTrigger.EndOfTurn, playerContext);
+                PlayerTurnEnded?.Invoke();
+                break;
+            case BattlePhase.EnemyStart:
+                phase = BattlePhase.EnemyPhysical;
+                nextActionIndex = 0;
+                turnNumber++;
+                traitContext.turnNumber = turnNumber;
+                diceManager.diceManagerUI?.ClearDiceUI();
+                if (currentEnemy.StatusEffects.ConsumeSkipTurn(enemyContext)) { phase = BattlePhase.PlayerStart; break; }
+                currentEnemy.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, enemyContext);
+                if (currentEnemy.IsAlive) currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.StartOfTurn, traitContext);
+                break;
+            case BattlePhase.EnemyPhysical:
+                if (nextActionIndex >= currentEnemy.EnemyStats.physicalAttackAmount)
+                { phase = BattlePhase.EnemyMagic; nextActionIndex = 0; break; }
+                ExecuteEnemyAttack(false, nextActionIndex++);
+                return new WaitForSeconds(1f);
+            case BattlePhase.EnemyMagic:
+                if (nextActionIndex >= currentEnemy.EnemyStats.magicalAttackAmount)
+                { phase = BattlePhase.EnemyHeal; nextActionIndex = 0; break; }
+                ExecuteEnemyAttack(true, nextActionIndex++);
+                return new WaitForSeconds(1f);
+            case BattlePhase.EnemyHeal:
+                phase = BattlePhase.EnemyShield;
+                currentEnemy.Heal(currentEnemy.EnemyStats.healAmount);
+                break;
+            case BattlePhase.EnemyShield:
+                phase = BattlePhase.EnemyEndTrait;
+                currentEnemy.AddShield(currentEnemy.EnemyStats.shieldAmount);
+                break;
+            case BattlePhase.EnemyEndTrait:
+                phase = BattlePhase.EnemyAfterTurns;
+                currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.EndOfTurn, traitContext);
+                break;
+            case BattlePhase.EnemyAfterTurns:
+                phase = BattlePhase.EnemyEndStatus;
+                currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.AfterNTurns, traitContext);
+                break;
+            case BattlePhase.EnemyEndStatus:
+                phase = BattlePhase.EnemyGrowth;
+                currentEnemy.StatusEffects.RemoveEffectsThatExpireAtTurnEnd(false);
+                currentEnemy.StatusEffects.TriggerEffects(StatusEffectTrigger.EndOfTurn, enemyContext);
+                break;
+            case BattlePhase.EnemyGrowth:
+                phase = BattlePhase.PlayerStart;
+                currentEnemy.IncreaseTurnStats(currentStage);
+                break;
+        }
         playerUI.UpdateTexts();
+        enemyUI.UpdateTexts();
+        return null;
+    }
 
-        diceManager.ResetTurnRollState();
-        diceManager.StartRoll();
-
-        // Wait until the player accepts the dice or runs out of rerolls.
-        // The UI calls diceManager.RerollDie(index) or diceManager.AcceptDice().
-        yield return new WaitUntil(() => diceManager.DiceFinalized);
-        var context = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
-        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.PlayerTurn, context);
-        // Play cards in the order the dice appear left-to-right.
-        // Each die value maps directly to a card position (1-6).
-        int[] values = diceManager.GetValues();
-        foreach (int value in values)
-        {
-            if (!currentEnemy.IsAlive) break;
-
-            float multiplier = diceManager.GetMultiplierForValue(value);
-            cardManager.PlayCard(value, currentEnemy, player, multiplier);
-            enemyUI.UpdateTexts();
-            yield return new WaitForSeconds(1f);
-        }
-
-        player.StatusEffects.RemoveEffectsThatExpireAtTurnEnd(true);
-        player.StatusEffects.TriggerEffects(StatusEffectTrigger.EndOfTurn, ctx);
+    private void ExecuteEnemyAttack(bool isMagic, int index)
+    {
+        if (isMagic) EnemyMagicalAttack?.Invoke(); else EnemyPhysicalAttack?.Invoke();
+        int damage = isMagic ? currentEnemy.EnemyStats.magicalAttackDamage : currentEnemy.EnemyStats.physicalAttackDamage;
+        var context = new DamageContext(damage, isMagic, currentEnemy.CurrentShield > 0, currentEnemy, player, index);
+        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.DealingDamage, null, context);
+        context.Amount = currentEnemy.StatusEffects.ModifyOutgoingDamage(context.Amount, isMagic,
+            new StatusEffectContext(player, currentEnemy, false));
+        int taken = player.TakeDamage(context.Amount, isMagic);
+        var traitContext = new SpecialEffectContext(currentEnemy, player, turnNumber, context.Amount, taken, isMagic);
+        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.OnDamageDealt, traitContext);
+        PlayerDamageTaken?.Invoke(taken);
+        if (isMagic) enemyUI.FlashMagicalDamageText(); else enemyUI.FlashPhysicalDamageText();
         playerUI.UpdateTexts();
-        PlayerTurnEnded?.Invoke();
-    }
-
-    private IEnumerator RunEnemyTurn()
-    {
-        turnNumber++;
-        diceManager.diceManagerUI.ClearDiceUI(); // clear dice
-        var ctx = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
-
-        if (currentEnemy.StatusEffects.ConsumeSkipTurn(ctx))
-        {
-            yield return null;
-            yield break;
-        }
-
-        currentEnemy.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, ctx);
         enemyUI.UpdateTexts();
-
-        var context = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
-        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.StartOfTurn, context);
-        enemyUI.UpdateTexts();
-
-        // Physical attacks - one per hit, each with a flash and a delay.
-        yield return StartCoroutine(EnemyPhysicalAttacks());
-
-        // Magical attacks - one per hit, each with a flash and a delay.
-        yield return StartCoroutine(EnemyMagicAttacks());
-        
-        currentEnemy.Heal(currentEnemy.EnemyStats.healAmount);
-        // trigger heal special effects
-        currentEnemy.AddShield(currentEnemy.EnemyStats.shieldAmount);
-        var eotContext = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
-        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.EndOfTurn, eotContext);
-        enemyUI.UpdateTexts();
-        currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.AfterNTurns, eotContext);
-        enemyUI.UpdateTexts();
-
-        currentEnemy.StatusEffects.RemoveEffectsThatExpireAtTurnEnd(false);
-        currentEnemy.StatusEffects.TriggerEffects(StatusEffectTrigger.EndOfTurn, ctx);
-        currentEnemy.IncreaseTurnStats(currentStage); // Increase enemy stats based on turn increases
-
-        enemyUI.UpdateTexts();
-
-        yield return null;
-    }
-    private IEnumerator EnemyPhysicalAttacks()
-    {
-        var statusContext = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
-        for (int i = 0; i < currentEnemy.EnemyStats.physicalAttackAmount; i++)
-        {
-            EnemyPhysicalAttack?.Invoke();
-            int damage = currentEnemy.EnemyStats.physicalAttackDamage;
-            var dcontext = new DamageContext(damage, false, currentEnemy.CurrentShield > 0, currentEnemy, player, index: i);
-            currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.DealingDamage, null, dcontext);
-            dcontext.Amount = currentEnemy.StatusEffects.ModifyOutgoingDamage(dcontext.Amount, false, statusContext);
-            int damageTaken = player.TakeDamage(dcontext.Amount, false);
-            var pcontext = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: damage, damageTaken: damageTaken, isMagic: false);
-            currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.OnDamageDealt, pcontext, dcontext);
-            enemyUI.FlashPhysicalDamageText();
-            PlayerDamageTaken?.Invoke(damage);
-
-            playerUI.UpdateTexts();
-            enemyUI.UpdateTexts();
-            yield return new WaitForSeconds(1f);
-        }
-    }
-
-    private IEnumerator EnemyMagicAttacks()
-    {
-        var statusContext = new StatusEffectContext(player, currentEnemy, isPlayerEffect: false);
-        for (int i = 0; i < currentEnemy.EnemyStats.magicalAttackAmount; i++)
-        {
-            EnemyMagicalAttack?.Invoke();
-            int damage = currentEnemy.EnemyStats.magicalAttackDamage;
-            Debug.Log("Enemy magic damage: " + damage);
-            var dcontext = new DamageContext(damage, true, currentEnemy.CurrentShield > 0, currentEnemy, player, index: i);
-            currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.DealingDamage, null, dcontext);
-            dcontext.Amount = currentEnemy.StatusEffects.ModifyOutgoingDamage(dcontext.Amount, true, statusContext);
-            int damageTaken = player.TakeDamage(dcontext.Amount, true);
-            
-            var mcontext = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: damage, damageTaken: damageTaken, isMagic: true);
-            currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.OnDamageDealt, mcontext, dcontext);
-            enemyUI.FlashMagicalDamageText();
-            PlayerDamageTaken?.Invoke(damageTaken);
-            playerUI.UpdateTexts();
-            enemyUI.UpdateTexts();
-            yield return new WaitForSeconds(1f);
-        }
     }
     private void OnPlayerWon()
     {
+        if (battleEnded || runEnded) return;
         enemiesDefeated++;
         battleActive = false;
+        phase = BattlePhase.Shop;
         player.AddCoins(currentEnemy.CoinReward);
         BattleWon?.Invoke();
         EndBattle();
@@ -273,13 +282,16 @@ public class CombatManager : MonoBehaviour
             // Player had a revive charge — restore health and continue the run.
             playerUI.UpdateTexts();
             battleActive = true;
-            StartCoroutine(BattleLoop());
+            phase = BattlePhase.PlayerStart;
+            nextActionIndex = 0;
             return;
         }
 
         // Pay once for the whole run, then invalidate the completed run's save.
         runEnded = true;
         battleActive = false;
+        battleEnded = true;
+        phase = BattlePhase.Shop;
         int gemsEarned = enemiesDefeated * gemsPerEnemy;
         if (UpgradeManager.Instance != null)
             UpgradeManager.Instance.AddGems(gemsEarned);
@@ -292,11 +304,27 @@ public class CombatManager : MonoBehaviour
 
     public void EndBattle()
     {
+        if (battleEnded) return;
+        battleEnded = true;
         battleActive = false;
+        phase = BattlePhase.Shop;
         var ctx = new SpecialEffectContext(currentEnemy, player, turnNumber, damageAttempted: 0, damageTaken: 0, isMagic: false);
         currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.EndOfBattle, ctx);
         diceManager.diceManagerUI.ClearDiceUI();
+        BattleEnded?.Invoke();
         ShopManager.Instance.OpenShop();
+    }
+
+    public void CompleteSpecialEncounter()
+    {
+        if (battleActive) OnPlayerWon();
+    }
+
+    public void RestoreCombatState(BattlePhase savedPhase, int savedIndex)
+    {
+        phase = Enum.IsDefined(typeof(BattlePhase), savedPhase) ? savedPhase : BattlePhase.PlayerStart;
+        nextActionIndex = Mathf.Max(0, savedIndex);
+        showBattleIntro = false;
     }
 
     public void IncreaseStage()
@@ -337,8 +365,10 @@ public class CombatManager : MonoBehaviour
         {
             currentStage = 0;
             enemiesDefeated = 0;
+            AchievementManager.Instance?.BeginRun();
         }
 
+        AchievementManager.Instance?.GrantUnlockedRewards();
         ShopManager.Instance.OpenShop();
     }
 
@@ -373,13 +403,18 @@ public class CombatManager : MonoBehaviour
         }
 
         battleActive = true;
+        battleEnded = false;
         // Hiding the shop during a restored battle must not advance the stage.
         ShopManager.OnShopOpened?.Invoke(false);
         EnemySelected?.Invoke(currentEnemy);
         enemyUI?.SetEnemy(currentEnemy);
         playerUI?.UpdateTexts();
         cardManagerUI?.RefreshUI();
-        StartCoroutine(BattleLoop());
+        NotifyPlayerStatusEffectApplied(null);
+        NotifyEnemyStatusEffectApplied(null);
+        diceManager.RefreshDisplay(phase == BattlePhase.AwaitDice || phase == BattlePhase.PlayerTrait || phase == BattlePhase.PlayerCards);
+        if (battleRoutine != null) StopCoroutine(battleRoutine);
+        battleRoutine = StartCoroutine(BattleLoop());
     }
     public void NotifyPlayerStatusEffectRemoved(StatusEffect effect)
     {

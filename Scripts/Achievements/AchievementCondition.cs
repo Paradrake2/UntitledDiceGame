@@ -13,4 +13,6 @@ public abstract class AchievementCondition : ScriptableObject
 
     /// <summary>Override to clear runtime state (e.g. streak counters) on battle start.</summary>
     public virtual void ResetState() { }
+    public virtual string CaptureState() => string.Empty;
+    public virtual void RestoreState(string state, AchievementStats stats) { }
 }

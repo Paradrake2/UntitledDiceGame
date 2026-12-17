@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd86d07d00e090f4a91bc8507860b73f, type: 3}
+  m_Name: BurnEffect
+  m_EditorClassIdentifier:
+  effectName: Burn
+  effectIcon: {fileID: 2250600637640065238, guid: a635ee283aa851b4989976ca62d9c3af, type: 3}
+  effectDescription: Deals 15% of maximum health as magic damage at the start of each affected turn
+  stackable: 0
+  effectDuration: 4
+  typeOfEffect: 1
+  isPermanent: 0

@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "FirstStrikeWardEffect", menuName = "Special Effects/First Strike Ward Effect")]
 public class FirstStrikeWardEffect : SpecialEffect
 {
-    private bool hasBlockedFirstHit;
+    [SerializeField] private bool hasBlockedFirstHit;
 
     public override bool TryNegateIncomingDamage(DamageContext context)
     {

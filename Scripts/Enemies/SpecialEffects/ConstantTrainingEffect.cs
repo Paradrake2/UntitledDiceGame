@@ -5,10 +5,11 @@ public class ConstantTrainingEffect : SpecialEffect
 {
     // every attack increases damage by x%
     public float dmgIncreasePerAttack = 0.05f;
-    private int attackCount = 0;
-    public override void ApplyEffect(SpecialEffectContext context)
+    [SerializeField] private int attackCount;
+    public override void ModifyOutgoingDamage(DamageContext context)
     {
         attackCount++;
-        context.damageAttempted = Mathf.RoundToInt(context.damageAttempted * (1 + dmgIncreasePerAttack * attackCount));
+        context.Amount = Mathf.RoundToInt(context.Amount * (1 + dmgIncreasePerAttack * attackCount));
     }
+    public override void ResetRuntimeState() => attackCount = 0;
 }

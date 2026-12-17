@@ -2,6 +2,7 @@
 /// Accumulated runtime statistics consumed by AchievementConditions.
 /// AchievementManager owns the single instance and keeps it up to date.
 /// </summary>
+[System.Serializable]
 public class AchievementStats
 {
     // ── Per-Roll (updated on OnDiceFinalized) ─────────────────────────────────

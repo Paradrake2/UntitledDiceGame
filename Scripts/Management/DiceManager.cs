@@ -43,6 +43,7 @@ public class DiceManager : MonoBehaviour
     public event Action<int> OnSecondaryDieRolled;
     /// <summary>Fired when a die is rerolled, so all dice can update their multipliers.</summary>
     public event Action OnDieRerolled;
+    public event Action RollStateChanged;
 
     private void Awake()
     {
@@ -54,7 +55,7 @@ public class DiceManager : MonoBehaviour
     {
         rollStartedThisTurn = false;
         diceFinalized = false;
-        
+        RollStateChanged?.Invoke();
     }
 
     /// <summary>Roll all dice fresh at the start of the player's turn.</summary>
@@ -77,12 +78,14 @@ public class DiceManager : MonoBehaviour
 
         for (int i = 0; i < diceValues.Length; i++)
             diceValues[i] = RollSingle();
+        diceManagerUI?.UpdateDiceUI(GetValues());
+        RollStateChanged?.Invoke();
     }
 
     /// <summary>Reroll one die by its 0-based index. Consumes one reroll opportunity.</summary>
     public void RerollDie(int index)
     {
-        if (diceFinalized) return;
+        if (!rollStartedThisTurn || diceFinalized) return;
         if (rerollsRemaining <= 0) return;
         if (index < 0 || index >= diceValues.Length) return;
 
@@ -90,6 +93,7 @@ public class DiceManager : MonoBehaviour
         rerollsRemaining--;
         RerollDice?.Invoke(rerollsRemaining);
         OnDieRerolled?.Invoke();
+        RollStateChanged?.Invoke();
 
         if (rerollsRemaining <= 0)
             FinalizeDice();
@@ -98,12 +102,12 @@ public class DiceManager : MonoBehaviour
     /// <summary>Player chooses to stop rerolling and accept the current dice.</summary>
     public void AcceptDice()
     {
-        if (diceFinalized) return;
+        if (!rollStartedThisTurn || diceFinalized) return;
         FinalizeDice();
     }
 
     /// <summary>Returns a copy of the current dice values.</summary>
-    public int[] GetValues() => (int[])diceValues.Clone();
+    public int[] GetValues() => diceValues != null ? (int[])diceValues.Clone() : new int[0];
 
     /// <summary>
     /// Returns the multiplier for the given face value based on how many dice currently show it.
@@ -116,7 +120,7 @@ public class DiceManager : MonoBehaviour
             foreach (DicePattern pattern in specialPatterns)
             {
                 if (pattern != null && pattern.Matches(diceValues))
-                    return pattern.GetMultiplierForValue(faceValue, diceValues);
+                    return ApplyCombinationUpgrade(pattern.GetMultiplierForValue(faceValue, diceValues));
             }
         }
 
@@ -125,13 +129,49 @@ public class DiceManager : MonoBehaviour
             if (v == faceValue) count++;
 
         int clampedCount = Mathf.Clamp(count, 0, duplicateMultipliers.Length - 1);
-        return duplicateMultipliers[clampedCount];
+        return ApplyCombinationUpgrade(duplicateMultipliers[clampedCount]);
+    }
+
+    private float ApplyCombinationUpgrade(float multiplier)
+    {
+        float bonus = UpgradeManager.Instance != null
+            ? UpgradeManager.Instance.GetTotalFloat(UpgradeType.DiceCombinationBonus) : 0f;
+        return multiplier > 1f ? 1f + (multiplier - 1f) * (1f + bonus) : multiplier;
+    }
+
+    public DiceSaveData CaptureState() => new DiceSaveData
+    {
+        values = GetValues(), rerollsRemaining = rerollsRemaining,
+        finalized = diceFinalized, rollStarted = rollStartedThisTurn,
+        secondaryValue = secondaryDieValue
+    };
+
+    public void RestoreState(DiceSaveData saved)
+    {
+        if (saved == null) return;
+        diceValues = saved.values != null ? (int[])saved.values.Clone() : new int[0];
+        rerollsRemaining = Mathf.Max(0, saved.rerollsRemaining);
+        diceFinalized = saved.finalized;
+        rollStartedThisTurn = saved.rollStarted;
+        secondaryDieValue = saved.secondaryValue;
+        RefreshDisplay();
+    }
+
+    public void RefreshDisplay(bool showDice = true)
+    {
+        RerollDice?.Invoke(rerollsRemaining);
+        // Restore display without finalizing again or incrementing achievements.
+        if (showDice) diceManagerUI?.UpdateDiceUI(GetValues());
+        else diceManagerUI?.ClearDiceUI();
+        if (secondaryDieValue > 0) OnSecondaryDieRolled?.Invoke(secondaryDieValue);
+        RollStateChanged?.Invoke();
     }
 
     private void FinalizeDice()
     {
         diceFinalized = true;
         OnDiceFinalized?.Invoke(GetValues());
+        RollStateChanged?.Invoke();
         
         
         Debug.Log("Dice finalized: " + string.Join(", ", diceValues));
@@ -151,7 +191,7 @@ public class DiceManager : MonoBehaviour
 
     public int GetDieValue(int index)
     {
-        if (index < 0 || index >= diceCount)
+        if (diceValues == null || index < 0 || index >= diceValues.Length)
         {
             Debug.LogError("Invalid die index: " + index);
             return -1; // Return an invalid value to indicate an error
@@ -159,4 +199,14 @@ public class DiceManager : MonoBehaviour
         return diceValues[index];
     }
     private int RollSingle() => UnityEngine.Random.Range(1, 7);
+}
+
+[System.Serializable]
+public class DiceSaveData
+{
+    public int[] values;
+    public int rerollsRemaining;
+    public bool finalized;
+    public bool rollStarted;
+    public int secondaryValue;
 }

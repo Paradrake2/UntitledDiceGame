@@ -63,6 +63,7 @@ public class Enemy : ScriptableObject
         enemyStats.healAmount = baseHealAmount;
         enemyStats.shieldAmount = baseShieldAmount;
         statusEffects.Clear();
+        if (specialEffect != null) specialEffect = Instantiate(specialEffect);
         specialEffect?.ResetRuntimeState();
     }
 
@@ -202,7 +203,7 @@ public class Enemy : ScriptableObject
     }
     public bool InflictDebuff(StatusEffect debuff, int turns)
     {
-        if (!specialEffect.TryNegateDebuff(new SpecialEffectContext(this, null, turns, 0, 0, false)))
+        if (specialEffect == null || !specialEffect.TryNegateDebuff(new SpecialEffectContext(this, null, turns, 0, 0, false)))
         {
             statusEffects.AddEffect(debuff, turns);
             Debug.Log($"{enemyName} has been inflicted with {debuff.EffectName}.");
@@ -227,5 +228,12 @@ public class Enemy : ScriptableObject
         int modifiedDamage = enemyStats.magicalAttackDamage;
         modifiedDamage = statusEffects.ModifyOutgoingDamage(modifiedDamage, true, new StatusEffectContext(FindAnyObjectByType<Player>(), this, isPlayerEffect: false));
         return modifiedDamage;
+    }
+
+    public EnemyStats CaptureStats() => JsonUtility.FromJson<EnemyStats>(JsonUtility.ToJson(enemyStats));
+
+    public void RestoreStats(EnemyStats saved)
+    {
+        if (saved != null) enemyStats = saved;
     }
 }

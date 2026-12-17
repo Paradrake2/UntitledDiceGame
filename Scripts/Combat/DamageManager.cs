@@ -29,6 +29,10 @@ public class DamageManager : MonoBehaviour
         var ctx = new StatusEffectContext(player, enemy, isPlayerEffect: true);
         damage = player.StatusEffects.ModifyOutgoingDamage(damage, isMagic, ctx);
         damage = IncreaseDamageFromUpgrades(damage, isMagic);
+        float criticalChance = UpgradeManager.Instance != null
+            ? Mathf.Clamp01(UpgradeManager.Instance.GetTotalFloat(UpgradeType.CriticalHitChance) / 100f) : 0f;
+        if (damage > 0 && criticalChance > 0f && Random.value < criticalChance)
+            damage *= 2;
 
         CombatManager.Instance.NotifyEnemyDamageDealt(damage, isMagic);
         enemy.TakeDamage(damage, isMagic, 1f, cardIndex);
@@ -46,6 +50,7 @@ public class DamageManager : MonoBehaviour
     }
     private int IncreaseDamageFromUpgrades(int baseDamage, bool isMagic)
     {
+        if (UpgradeManager.Instance == null) return baseDamage;
         if (isMagic)
         {
             baseDamage = Mathf.RoundToInt(baseDamage * (1 + UpgradeManager.Instance.GetTotalFloat(UpgradeType.MagicDamageBonus)));

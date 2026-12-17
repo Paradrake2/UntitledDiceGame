@@ -27,6 +27,16 @@ public class InProgressGame
     public int enemiesDefeated;
     public bool inShop;
     public int[] ownedCardLevels;
+    public BattlePhase combatPhase;
+    public int nextActionIndex;
+    public DiceSaveData dice;
+    public StatusEffectSaveData[] playerStatuses;
+    public StatusEffectSaveData[] enemyStatuses;
+    public EnemyStats enemyStats;
+    public string enemyTraitState;
+    public string randomState;
+    public string achievementState;
+    public PlayerRunStats playerStats;
 
     // Older saves did not distinguish shops from battles.
     public bool IsShopSave => saveVersion > 0 ? inShop : currentEnemyHealth <= 0;
@@ -95,10 +105,20 @@ public class InProgressGame
             playerShield,
             revivesRemaining)
         {
-            saveVersion = 1,
+            saveVersion = 2,
             enemiesDefeated = combatManager != null ? combatManager.EnemiesDefeated : 0,
             inShop = combatManager == null || combatManager.IsInShop,
-            ownedCardLevels = ownedCardLevels
+            ownedCardLevels = ownedCardLevels,
+            combatPhase = combatManager != null ? combatManager.Phase : BattlePhase.Shop,
+            nextActionIndex = combatManager != null ? combatManager.NextActionIndex : 0,
+            dice = DiceManager.Instance != null ? DiceManager.Instance.CaptureState() : null,
+            playerStatuses = player?.StatusEffects.CaptureState(),
+            playerStats = player?.CaptureRunStats(),
+            enemyStatuses = combatManager?.GetCurrentEnemy()?.StatusEffects.CaptureState(),
+            enemyStats = combatManager?.GetCurrentEnemy()?.CaptureStats(),
+            enemyTraitState = combatManager?.GetCurrentEnemy()?.SpecialEffect?.CaptureRuntimeState(),
+            randomState = JsonUtility.ToJson(UnityEngine.Random.state),
+            achievementState = AchievementManager.Instance?.CaptureRuntimeState()
         };
     }
 
@@ -142,10 +162,12 @@ public class InProgressGame
         if (player != null)
         {
             player.InitForRun();
+            if (saveVersion >= 2) player.RestoreRunStats(playerStats);
             player.SetCoins(currentCoins);
             player.SetCurrentHealth(currentPlayerHealth);
             player.SetCurrentShield(currentPlayerShield);
             player.SetRevivesRemaining(currentRevivesRemaining);
+            if (saveVersion >= 2) player.StatusEffects.RestoreState(playerStatuses);
         }
 
         if (CombatManager.Instance != null)
@@ -159,10 +181,18 @@ public class InProgressGame
             {
                 enemy.ModifyStats(currentStage);
                 enemy.InitForBattle();
+                if (saveVersion >= 2)
+                {
+                    enemy.RestoreStats(enemyStats);
+                    enemy.StatusEffects.RestoreState(enemyStatuses);
+                    enemy.SpecialEffect?.RestoreRuntimeState(enemyTraitState);
+                }
                 enemy.SetCurrentHealth(currentEnemyHealth);
                 enemy.SetCurrentShield(currentEnemyShield);
             }
             CombatManager.Instance.SetCurrentEnemy(enemy);
+            CombatManager.Instance.RestoreCombatState(IsShopSave ? BattlePhase.Shop :
+                (saveVersion >= 2 ? combatPhase : BattlePhase.PlayerStart), nextActionIndex);
         }
 
         if (BattleCardManager.Instance != null)
@@ -180,6 +210,13 @@ public class InProgressGame
             BattleCardManager.Instance.SetCard(4, ResolveCardByName(index4));
             BattleCardManager.Instance.SetCard(5, ResolveCardByName(index5));
             BattleCardManager.Instance.SetCard(6, ResolveCardByName(index6));
+        }
+        if (saveVersion >= 2)
+        {
+            DiceManager.Instance?.RestoreState(dice);
+            AchievementManager.Instance?.RestoreRuntimeState(achievementState);
+            if (!string.IsNullOrEmpty(randomState))
+                UnityEngine.Random.state = JsonUtility.FromJson<UnityEngine.Random.State>(randomState);
         }
     }
 

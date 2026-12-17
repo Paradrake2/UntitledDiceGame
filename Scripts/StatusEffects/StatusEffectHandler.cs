@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -35,14 +36,16 @@ public class StatusEffectHandler
     /// </summary>
     public void TriggerEffects(StatusEffectTrigger trigger, StatusEffectContext ctx)
     {
-        for (int i = activeEffects.Count - 1; i >= 0; i--)
+        // UI notifications can sort the live list; iterate a stable snapshot.
+        var effectsCopy = new List<StatusEffectInstance>(activeEffects);
+        for (int i = effectsCopy.Count - 1; i >= 0; i--)
         {
-            StatusEffectInstance instance = activeEffects[i];
-            if (instance.Effect.Trigger != trigger) continue;
+            StatusEffectInstance instance = effectsCopy[i];
+            if (instance.Effect.Trigger != trigger || !activeEffects.Contains(instance)) continue;
 
             instance.Effect.OnTrigger(ctx);
             if (instance.DecrementDuration())
-                activeEffects.RemoveAt(i);
+                activeEffects.Remove(instance);
             Debug.Log($"Triggered effect: {instance.Effect.name}, remaining duration: {instance.RemainingDuration}");
             CombatManager.Instance.NotifyStatusEffectTriggered(instance.Effect, ctx.IsPlayerEffect);
         }
@@ -152,6 +155,42 @@ public class StatusEffectHandler
             }
         }
     }
+
+    public void RemoveDebuffs(bool isPlayerEffect)
+    {
+        var removed = activeEffects.FindAll(i => i.Effect.TypeOfEffect == TypeOfEffect.Debuff);
+        activeEffects.RemoveAll(i => i.Effect.TypeOfEffect == TypeOfEffect.Debuff);
+        foreach (var instance in removed)
+        {
+            if (isPlayerEffect)
+                CombatManager.Instance?.NotifyPlayerStatusEffectRemoved(instance.Effect);
+            else
+                CombatManager.Instance?.NotifyEnemyStatusEffectRemoved(instance.Effect);
+        }
+    }
+
+    public StatusEffectSaveData[] CaptureState()
+    {
+        return activeEffects.ConvertAll(i => new StatusEffectSaveData
+        {
+            assetName = i.Effect.name,
+            remainingDuration = i.RemainingDuration
+        }).ToArray();
+    }
+
+    public void RestoreState(StatusEffectSaveData[] saved)
+    {
+        activeEffects.Clear();
+        if (saved == null) return;
+        StatusEffect[] templates = Resources.LoadAll<StatusEffect>("StatusEffects");
+        foreach (var entry in saved)
+        {
+            if (entry == null) continue;
+            StatusEffect effect = System.Array.Find(templates, e => e.name == entry.assetName);
+            if (effect != null && (entry.remainingDuration > 0 || effect.IsPermanent))
+                activeEffects.Add(new StatusEffectInstance(effect, entry.remainingDuration));
+        }
+    }
     public void DecreaseDurationOfAllEffects()
     {
         for (int i = activeEffects.Count - 1; i >= 0; i--)
@@ -163,7 +202,9 @@ public class StatusEffectHandler
     }
     public void SortEffectsByDuration()
     {
-        activeEffects.Sort((a, b) => a.RemainingDuration.CompareTo(b.RemainingDuration));
+        var sorted = activeEffects.OrderBy(i => i.RemainingDuration).ToArray();
+        activeEffects.Clear();
+        activeEffects.AddRange(sorted);
     }
     /// <summary>Removes all active effects. Call when a battle ends or resets.</summary>
     public void Clear()
@@ -181,4 +222,11 @@ public class StatusEffectHandler
         }
         return false;
     }
+}
+
+[System.Serializable]
+public class StatusEffectSaveData
+{
+    public string assetName;
+    public int remainingDuration;
 }

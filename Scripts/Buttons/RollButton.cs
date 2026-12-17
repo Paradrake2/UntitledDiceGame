@@ -12,6 +12,7 @@ public class RollButton : MonoBehaviour
         if (diceManager != null)
         {
             diceManager.OnDiceFinalized += SetHasRolled;
+            diceManager.RollStateChanged += RefreshState;
         }
 
         var animationManager = AnimationManager.TryGetInstance();
@@ -26,6 +27,7 @@ public class RollButton : MonoBehaviour
         if (diceManager != null)
         {
             diceManager.OnDiceFinalized -= SetHasRolled;
+            diceManager.RollStateChanged -= RefreshState;
         }
 
         var animationManager = AnimationManager.TryGetInstance();
@@ -36,7 +38,7 @@ public class RollButton : MonoBehaviour
     }
     void EnableButton()
     {
-        isEnabled = true;
+        RefreshState();
     }
     void DisableButton()
     {
@@ -44,9 +46,15 @@ public class RollButton : MonoBehaviour
     }
     public void SetHasRolled(int[] i)
     {
-        hasRolled = false;
-        DisableButton();
-        buttonText.text = hasRolled ? "OK" : "Roll";
+        RefreshState();
+    }
+
+    private void RefreshState()
+    {
+        if (diceManager == null) return;
+        hasRolled = !diceManager.CanRollThisTurn;
+        isEnabled = CombatManager.Instance != null && CombatManager.Instance.CanInteractWithDice && !diceManager.DiceFinalized;
+        if (buttonText != null) buttonText.text = hasRolled && !diceManager.DiceFinalized ? "OK" : "Roll";
     }
     public void RollDice()
     {
@@ -56,6 +64,7 @@ public class RollButton : MonoBehaviour
             Debug.LogError("DiceManager not found in the scene.");
             return;
         }
+        if (CombatManager.Instance == null || !CombatManager.Instance.CanInteractWithDice || diceManager.DiceFinalized) return;
 
         if (diceManager != null && !hasRolled)
         {
@@ -85,6 +94,7 @@ public class RollButton : MonoBehaviour
                 Debug.LogError("DiceManager not found in the scene.");
             }
         }
+        RefreshState();
     }
 
 }

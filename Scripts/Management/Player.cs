@@ -213,4 +213,33 @@ public class Player : MonoBehaviour
         revivesRemaining = Mathf.Max(0, amount);
         playerUI?.UpdateTexts();
     }
+
+    public PlayerRunStats CaptureRunStats() => new PlayerRunStats
+    {
+        maxHealth = maxHealth, outgoingDamageBonus = outgoingDamageBonus,
+        damageReduction = damageReduction, coinBonus = coinBonus,
+        healthRegen = healthRegen, shieldRegen = shieldRegen
+    };
+
+    public void RestoreRunStats(PlayerRunStats saved)
+    {
+        if (saved == null) return;
+        maxHealth = Mathf.Max(1, saved.maxHealth);
+        outgoingDamageBonus = saved.outgoingDamageBonus;
+        damageReduction = saved.damageReduction;
+        coinBonus = saved.coinBonus;
+        healthRegen = saved.healthRegen;
+        shieldRegen = saved.shieldRegen;
+    }
+}
+
+[System.Serializable]
+public class PlayerRunStats
+{
+    public int maxHealth;
+    public int outgoingDamageBonus;
+    public int damageReduction;
+    public int coinBonus;
+    public float healthRegen;
+    public int shieldRegen;
 }

@@ -15,7 +15,7 @@ public class SpecificFaceStreakCondition : AchievementCondition
     [SerializeField]               private int minCount       = 3;
     [SerializeField]               private int requiredStreak = 2;
 
-    // Runtime state — not serialized so it resets cleanly between sessions
+    // Stored separately by CaptureState so restoring a roll does not count it twice.
     [System.NonSerialized] private int[]  lastProcessedDice;
     [System.NonSerialized] private int    currentStreak;
 
@@ -43,5 +43,12 @@ public class SpecificFaceStreakCondition : AchievementCondition
     {
         lastProcessedDice = null;
         currentStreak     = 0;
+    }
+
+    public override string CaptureState() => currentStreak.ToString();
+    public override void RestoreState(string state, AchievementStats stats)
+    {
+        currentStreak = int.TryParse(state, out int streak) ? Mathf.Max(0, streak) : 0;
+        lastProcessedDice = stats.LastDiceValues;
     }
 }

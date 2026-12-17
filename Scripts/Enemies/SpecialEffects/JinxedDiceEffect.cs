@@ -4,7 +4,7 @@ using UnityEngine;
 public class JinxedDiceEffect : SpecialEffect
 {
     // takes reduced damage from certain dice numbers
-    private int jinxedDiceNumber;
+    [SerializeField] private int jinxedDiceNumber;
     public override void ModifyIncomingDamage(DamageContext context)
     {
         if (context.index.HasValue && context.index.Value == jinxedDiceNumber)

@@ -144,7 +144,8 @@ public class ShopManager : MonoBehaviour
         Card[] cardsOwned = BattleCardManager.Instance.GetRunCards(); // Get the cards the player already owns this run
         Card[] cardsUnlocked = CardManager.Instance.unlockedCards; // Get all unlocked cards
         // Filter out the cards that the player already owns
-        Card[] availableCards = System.Array.FindAll(cardsUnlocked, card => !System.Array.Exists(cardsOwned, ownedCard => ownedCard == card));
+        Card[] availableCards = System.Array.FindAll(cardsUnlocked, card => card != null &&
+            !System.Array.Exists(cardsOwned, ownedCard => ownedCard != null && ownedCard.name == card.name));
         for (int i = 0; i < availableCards.Length; i++)
         {
             // if there is still available cards, add them to the list of purchase items
