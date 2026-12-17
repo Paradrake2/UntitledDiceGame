@@ -66,23 +66,10 @@ public class RollButton : MonoBehaviour
         }
         if (CombatManager.Instance == null || !CombatManager.Instance.CanInteractWithDice || diceManager.DiceFinalized) return;
 
-        if (diceManager != null && !hasRolled)
-        {
+        if (diceManager.CanRollThisTurn)
             diceManager.StartRoll();
-            diceManagerUI.UpdateDiceUI(diceManager.GetValues());
-            buttonText.text = "OK";
-            hasRolled = true;
-        }
-        else if (diceManager != null && hasRolled)
-        {
-            diceManager.AcceptDice();
-            buttonText.text = "Roll";
-            hasRolled = false;
-        }
         else
-        {
-            Debug.LogError("DiceManager not found in the scene.");
-        }
+            diceManager.AcceptDice();
     }
     void Start()
     {

@@ -7,6 +7,7 @@ public class ShopManager : MonoBehaviour
     public static Action<Card> OnCardSold;
     public static Action<Card> OnCardUpgraded;
     public static Action<bool> OnShopOpened;
+    public static Action<bool, Card> CardSuccessfullyPurchased;
     public static Action OnShopClosed;
     [SerializeField] private ShopUI shopUI;
     [SerializeField] private Player player;
@@ -92,10 +93,12 @@ public class ShopManager : MonoBehaviour
             BattleCardManager.Instance.AddCardToRunCards(card); // Ensure card is added before refreshing UI
             shopUI?.PopulateCardItems(); // Refresh the card items in the shop UI
             Debug.Log($"Purchased card: {card.name}. Coins left: {player.Coins}");
+            CardSuccessfullyPurchased?.Invoke(true, card);
         }
         else
         {
             Debug.LogWarning($"Not enough coins to purchase {card.name}. Required: {purchaseCost}, Available: {player.Coins}");
+            CardSuccessfullyPurchased?.Invoke(false, card);
         }
     }
     public Card[] GetUpgradeItems(int numberOfItems)

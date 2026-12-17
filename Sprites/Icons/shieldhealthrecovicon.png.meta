@@ -1,0 +1,261 @@
+fileFormatVersion: 2
+guid: a4090a70d7993e5498fd8b4190aabe8e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 291542136980491592
+    second: shieldhealthrecovicon_0
+  - first:
+      213: 7353557849657177392
+    second: shieldhealthrecovicon_1
+  - first:
+      213: -1764982062906379214
+    second: shieldhealthrecovicon_2
+  - first:
+      213: 590620171369401553
+    second: shieldhealthrecovicon_3
+  - first:
+      213: 685837671246709521
+    second: shieldhealthrecovicon_4
+  - first:
+      213: 8307610610221759040
+    second: shieldhealthrecovicon_5
+  - first:
+      213: -4849601167592655338
+    second: shieldhealthrecovicon_6
+  - first:
+      213: -4115557498904368207
+    second: shieldhealthrecovicon_7
+  - first:
+      213: 4486193361078288516
+    second: shieldhealthrecovicon_8
+  - first:
+      213: 5387811020114875435
+    second: shieldhealthrecovicon_9
+  - first:
+      213: -8410503369767223548
+    second: shieldhealthrecovicon_10
+  - first:
+      213: -7324926070461498546
+    second: shieldhealthrecovicon_11
+  - first:
+      213: 6130439439791905568
+    second: shieldhealthrecovicon_12
+  - first:
+      213: 3127306793216529214
+    second: shieldhealthrecovicon_13
+  - first:
+      213: 2962403727492003568
+    second: shieldhealthrecovicon_14
+  - first:
+      213: 3514434168634353518
+    second: shieldhealthrecovicon_15
+  - first:
+      213: 5609827699626363155
+    second: shieldhealthrecovicon_16
+  - first:
+      213: 2331729050716665221
+    second: shieldhealthrecovicon_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shieldhealthrecovicon_0
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 111
+        width: 443
+        height: 482
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84dc7c76704cb0400800000000000000
+      internalID: 291542136980491592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shieldhealthrecovicon_1
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 123
+        width: 440
+        height: 425
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035f91847e51d0660800000000000000
+      internalID: 7353557849657177392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9c3df52bf6210a04a81c563c2947740f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      shieldhealthrecovicon_0: 291542136980491592
+      shieldhealthrecovicon_1: 7353557849657177392
+      shieldhealthrecovicon_10: -8410503369767223548
+      shieldhealthrecovicon_11: -7324926070461498546
+      shieldhealthrecovicon_12: 6130439439791905568
+      shieldhealthrecovicon_13: 3127306793216529214
+      shieldhealthrecovicon_14: 2962403727492003568
+      shieldhealthrecovicon_15: 3514434168634353518
+      shieldhealthrecovicon_16: 5609827699626363155
+      shieldhealthrecovicon_17: 2331729050716665221
+      shieldhealthrecovicon_2: -1764982062906379214
+      shieldhealthrecovicon_3: 590620171369401553
+      shieldhealthrecovicon_4: 685837671246709521
+      shieldhealthrecovicon_5: 8307610610221759040
+      shieldhealthrecovicon_6: -4849601167592655338
+      shieldhealthrecovicon_7: -4115557498904368207
+      shieldhealthrecovicon_8: 4486193361078288516
+      shieldhealthrecovicon_9: 5387811020114875435
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

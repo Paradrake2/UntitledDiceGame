@@ -15,13 +15,13 @@ MonoBehaviour:
   enemyName: Stone Golem Tier 1
   enemySprite: {fileID: -3030794605390870092, guid: f6966d52658221f40a4790a18c64dda4, type: 3}
   baseMaxHealth: 150
-  baseShield: 50
+  baseShield: 30
   basePhysicalAttackDamage: 50
   baseMagicalAttackDamage: 0
   basePhysicalAttackAmount: 1
   baseMagicalAttackAmount: 0
   baseHealAmount: 0
-  baseShieldAmount: 0
+  baseShieldAmount: 20
   coinReward: 10
   enemyStats:
     maxHealth: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
     shieldAmount: 0
   specialEffect: {fileID: 11400000, guid: 087197e6f0233a043bc6fe9781cca886, type: 2}
   tier: 1
-  shieldTurnIncrease: 0
+  shieldTurnIncrease: 5
   healTurnIncrease: 0
   physicalAttackTurnIncrease: 10
   magicalAttackTurnIncrease: 0

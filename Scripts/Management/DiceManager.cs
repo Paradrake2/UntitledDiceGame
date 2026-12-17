@@ -31,7 +31,8 @@ public class DiceManager : MonoBehaviour
     private bool rollStartedThisTurn;
     private int secondaryDieValue;
     public int RerollsRemaining => rerollsRemaining;
-    public int DiceCount => diceValues != null ? diceValues.Length : diceCount;
+    public int DiceCount => diceValues != null && diceValues.Length > 0 ? diceValues.Length :
+        diceCount + (UpgradeManager.Instance != null ? UpgradeManager.Instance.GetTotalInt(UpgradeType.ExtraDice) : 0);
     public bool DiceFinalized => diceFinalized;
     public bool CanRollThisTurn => !rollStartedThisTurn;
     /// <summary>The result of the most recent RollSecondaryDie() call. 0 if never rolled.</summary>
@@ -55,10 +56,15 @@ public class DiceManager : MonoBehaviour
     {
         rollStartedThisTurn = false;
         diceFinalized = false;
+        diceValues = new int[0];
+        rerollsRemaining = rerollsPerTurn + (UpgradeManager.Instance != null
+            ? UpgradeManager.Instance.GetTotalInt(UpgradeType.ExtraRerolls) : 0);
+        RerollDice?.Invoke(rerollsRemaining);
+        diceManagerUI?.ClearDiceUI();
         RollStateChanged?.Invoke();
     }
 
-    /// <summary>Roll all dice fresh at the start of the player's turn.</summary>
+    /// <summary>Roll all dice when the player clicks Roll.</summary>
     public void StartRoll()
     {
         if (rollStartedThisTurn)
@@ -149,7 +155,7 @@ public class DiceManager : MonoBehaviour
     public void RestoreState(DiceSaveData saved)
     {
         if (saved == null) return;
-        diceValues = saved.values != null ? (int[])saved.values.Clone() : new int[0];
+        diceValues = saved.rollStarted && saved.values != null ? (int[])saved.values.Clone() : new int[0];
         rerollsRemaining = Mathf.Max(0, saved.rerollsRemaining);
         diceFinalized = saved.finalized;
         rollStartedThisTurn = saved.rollStarted;
@@ -161,7 +167,7 @@ public class DiceManager : MonoBehaviour
     {
         RerollDice?.Invoke(rerollsRemaining);
         // Restore display without finalizing again or incrementing achievements.
-        if (showDice) diceManagerUI?.UpdateDiceUI(GetValues());
+        if (showDice && rollStartedThisTurn) diceManagerUI?.UpdateDiceUI(GetValues());
         else diceManagerUI?.ClearDiceUI();
         if (secondaryDieValue > 0) OnSecondaryDieRolled?.Invoke(secondaryDieValue);
         RollStateChanged?.Invoke();

@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyStats
 {
     public int maxHealth;
-    public int shield; // amount of shield gained at start of battle
+    public int shield; // amount of shield enemy has
     public int physicalAttackDamage;
     public int physicalAttackAmount;
     public int magicalAttackDamage;
@@ -39,7 +39,7 @@ public class Enemy : ScriptableObject
     // Runtime state — reset each battle via InitForBattle()
     private int currentHealth;
     private int currentShield;
-    [SerializeField] private StatusEffectHandler statusEffects = new StatusEffectHandler();
+    private StatusEffectHandler statusEffects = new StatusEffectHandler();
 
     public StatusEffectHandler StatusEffects => statusEffects;
 
@@ -183,11 +183,11 @@ public class Enemy : ScriptableObject
     public void ModifyStats(int stage)
     {
         enemyStats.maxHealth = baseMaxHealth + stage * 25;
-        if (enemyStats.shield != 0) enemyStats.shield = baseShield + stage * 10;
-        if (basePhysicalAttackDamage != 0) enemyStats.physicalAttackDamage = basePhysicalAttackDamage + stage * 5;
-        if (baseMagicalAttackDamage != 0) enemyStats.magicalAttackDamage = baseMagicalAttackDamage + stage * 5;
-        if (enemyStats.healAmount != 0) enemyStats.healAmount = baseHealAmount + stage * 5;
-        if (enemyStats.shieldAmount != 0) enemyStats.shieldAmount = baseShieldAmount + stage * 5;
+        if (baseShield != 0) enemyStats.shield = baseShield + (stage - 1) * 10;
+        if (basePhysicalAttackDamage != 0) enemyStats.physicalAttackDamage = basePhysicalAttackDamage + (stage - 1) * 5;
+        if (baseMagicalAttackDamage != 0) enemyStats.magicalAttackDamage = baseMagicalAttackDamage + (stage - 1) * 5;
+        if (baseHealAmount != 0) enemyStats.healAmount = baseHealAmount + (stage - 1) * 5;
+        if (baseShieldAmount != 0) enemyStats.shieldAmount = baseShieldAmount + (stage - 1) * 5;
     }
     public int GetMaxHealth()
     {

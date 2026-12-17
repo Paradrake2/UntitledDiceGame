@@ -174,7 +174,6 @@ public class CombatManager : MonoBehaviour
                 if (!player.IsAlive) break;
                 player.RegenerateHealth();
                 diceManager.ResetTurnRollState();
-                diceManager.StartRoll();
                 break;
             case BattlePhase.AwaitDice:
                 if (diceManager.DiceFinalized) phase = BattlePhase.PlayerTrait;
