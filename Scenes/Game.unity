@@ -11974,12 +11974,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2442518e6852144ea7ca068eefabea1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 10000
+  maxHealth: 100
   cardManager: {fileID: 1775144282}
   playerUI: {fileID: 228033866}
   currentHealth: 0
   currentShield: 0
-  coins: 10000
+  coins: 0
 --- !u!4 &2023131268
 Transform:
   m_ObjectHideFlags: 0
