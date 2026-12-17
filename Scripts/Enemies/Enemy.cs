@@ -66,7 +66,7 @@ public class Enemy : ScriptableObject
     }
 
     /// <summary>Physical damage hits shield first; magic damage bypasses shield entirely.</summary>
-    public void TakeDamage(int amount, bool isMagic, float modifier = 1f, int? index = 0)
+    public int TakeDamage(int amount, bool isMagic, float modifier = 1f, int? index = 0)
     {
         amount = Mathf.RoundToInt(amount * modifier);
 
@@ -82,7 +82,9 @@ public class Enemy : ScriptableObject
                 // show ward activated effect, probably triggered via event
             }
         }
-        amount = context.Amount;
+        amount = Mathf.Max(0, context.Amount);
+        int healthBefore = currentHealth;
+        int shieldBefore = currentShield;
 
         Debug.Log("Final damage after status effects and special effects: " + amount);
         if (isMagic)
@@ -107,6 +109,7 @@ public class Enemy : ScriptableObject
         {
             Die();
         }
+        return healthBefore - currentHealth + shieldBefore - currentShield;
     }
     public void IncreaseTurnStats(int currentStage)
     {

@@ -34,8 +34,8 @@ public class DamageManager : MonoBehaviour
         if (damage > 0 && criticalChance > 0f && Random.value < criticalChance)
             damage *= 2;
 
-        CombatManager.Instance.NotifyEnemyDamageDealt(damage, isMagic);
-        enemy.TakeDamage(damage, isMagic, 1f, cardIndex);
+        int damageDealt = enemy.TakeDamage(damage, isMagic, 1f, cardIndex);
+        if (damageDealt > 0) CombatManager.Instance?.NotifyEnemyDamageDealt(damageDealt, isMagic);
     }
     public void ApplyDamageToPlayer(Player player, int damage, bool isMagic)
     {

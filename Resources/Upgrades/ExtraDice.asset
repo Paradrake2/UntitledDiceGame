@@ -16,6 +16,6 @@ MonoBehaviour:
   description: Extra dice when rolling
   icon: {fileID: 3384596094388797420, guid: feac87dfdfa82624facd2c7e296b436a, type: 3}
   upgradeType: 4
-  maxLevel: 3
+  maxLevel: 2
   gemCostPerLevel: 100
   valuePerLevel: 1

@@ -5,6 +5,7 @@ public class ShopManager : MonoBehaviour
 {
     public static Action<Card> OnCardPurchased;
     public static Action<Card> OnCardSold;
+    public static Action<Card> OnCardUpgradeRequested;
     public static Action<Card> OnCardUpgraded;
     public static Action<bool> OnShopOpened;
     public static Action<bool, Card> CardSuccessfullyPurchased;
@@ -16,13 +17,13 @@ public class ShopManager : MonoBehaviour
     void OnEnable()
     {
         OnShopOpened += RunShop;
-        OnCardUpgraded += UpgradeCard;
+        OnCardUpgradeRequested += UpgradeCard;
         OnCardPurchased += PurchaseCard;
     }
     void OnDisable()
     {
         OnShopOpened -= RunShop;
-        OnCardUpgraded -= UpgradeCard;
+        OnCardUpgradeRequested -= UpgradeCard;
         OnCardPurchased -= PurchaseCard;
     }
     public void OpenShop()
@@ -70,6 +71,7 @@ public class ShopManager : MonoBehaviour
         {
             player.SpendCoins(upgradeCost);
             card.UpgradeCard();
+            OnCardUpgraded?.Invoke(card);
             Debug.Log($"Upgraded card: {card.name}. New level: {card.UpgradeLevel}. Coins left: {player.Coins}");
             shopUI?.PopulateCardItems();
         }

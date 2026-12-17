@@ -8,6 +8,7 @@ public class AchievementMenuUI : MonoBehaviour
     [SerializeField] private Transform achievementListParent;
     [SerializeField] private AchievementManager achievementManager;
     [SerializeField] private TextMeshProUGUI achievementDescriptionText;
+    [SerializeField] private TextMeshProUGUI achievementTitleText;
     public void LoadAchievements()
     {
         FindAchievementManager();
@@ -41,10 +42,12 @@ public class AchievementMenuUI : MonoBehaviour
     {
         if (achievement != null)
         {
-            achievementDescriptionText.text = achievement.DisplayName + "\n" + achievement.Description;
+            achievementTitleText.text = achievement.DisplayName;
+            achievementDescriptionText.text = achievement.Description;
         }
         else
         {
+            achievementTitleText.text = "";
             achievementDescriptionText.text = "";
         }
     }

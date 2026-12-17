@@ -86,6 +86,8 @@ public class Player : MonoBehaviour
         amount = statusEffects.ModifyIncomingDamage(amount, isMagic, context, consume: dealDamage);
         int reduced = Mathf.Max(0, amount - damageReduction);
         if (!dealDamage) return reduced;
+        int healthBefore = currentHealth;
+        int shieldBefore = currentShield;
         Debug.Log("Damage:" + reduced);
         if (dealDamage)
         {
@@ -109,6 +111,8 @@ public class Player : MonoBehaviour
             }
         }
         playerUI?.UpdateTexts();
+        int damageTaken = healthBefore - currentHealth + shieldBefore - currentShield;
+        if (damageTaken > 0) CombatManager.Instance?.NotifyPlayerDamageTaken(damageTaken);
         return reduced;
     }
     public void Heal(int amount)
@@ -117,11 +121,15 @@ public class Player : MonoBehaviour
         {
             return;
         }
-        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
-        Debug.Log($"Player healed for {amount}. Current health: {currentHealth}/{maxHealth}");
+        int healed = Mathf.Min(Mathf.Max(0, amount), maxHealth - currentHealth);
+        currentHealth += healed;
+        Debug.Log($"Player healed for {healed}. Current health: {currentHealth}/{maxHealth}");
         if (playerUI != null) playerUI.UpdateTexts();
-        CombatManager.Instance?.NotifyPlayerHealingReceived(amount); // for logic
-        if (amount > 0) CombatManager.Instance?.NotifyPlayerHealthHealedUI(amount); // for UI animation
+        if (healed > 0)
+        {
+            CombatManager.Instance?.NotifyPlayerHealingReceived(healed);
+            CombatManager.Instance?.NotifyPlayerHealthHealedUI(healed);
+        }
     }
 
     public void AddShield(int amount)

@@ -47,6 +47,7 @@ public class AchievementStats
 
     public void ResetPerBattle()
     {
+        ResetPerRoll();
         DamageTakenThisBattle = 0;
         BattleJustWon         = false;
     }
@@ -58,10 +59,18 @@ public class AchievementStats
 
     public void ResetPerRun()
     {
+        ResetPerRoll();
         CurrentStage             = 1;
         UpgradesThisRun          = 0;
         StartedWithAllUniqueCards = false;
         MaxCardUpgradeLevelSeen  = 0;
+    }
+
+    private void ResetPerRoll()
+    {
+        LastDiceValues = new int[0];
+        FaceCounts = new int[6];
+        MaxDuplicateCount = 0;
     }
 
     // ── Stat Lookup (used by ThresholdCondition) ──────────────────────────────

@@ -258,7 +258,6 @@ public class CombatManager : MonoBehaviour
         int taken = player.TakeDamage(context.Amount, isMagic);
         var traitContext = new SpecialEffectContext(currentEnemy, player, turnNumber, context.Amount, taken, isMagic);
         currentEnemy.TriggerSpecialEffect(SpecialEffectTrigger.OnDamageDealt, traitContext);
-        PlayerDamageTaken?.Invoke(taken);
         if (isMagic) enemyUI.FlashMagicalDamageText(); else enemyUI.FlashPhysicalDamageText();
         playerUI.UpdateTexts();
         enemyUI.UpdateTexts();
@@ -446,6 +445,9 @@ public class CombatManager : MonoBehaviour
 
     public void NotifyPlayerShieldGained(int amount)
         => PlayerShieldGained?.Invoke(amount);
+
+    public void NotifyPlayerDamageTaken(int amount)
+        => PlayerDamageTaken?.Invoke(amount);
 
     public void NotifyPlayerHealingReceived(int amount)
         => PlayerHealingReceived?.Invoke(amount);

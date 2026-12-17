@@ -105,7 +105,6 @@ public class AchievementManager : MonoBehaviour
         }
 
         ShopManager.OnCardUpgraded        += OnCardUpgraded;
-        UpgradeManager.OnUpgradePurchased += OnGemUpgradePurchased;
         isSubscribed = true;
     }
 
@@ -129,7 +128,6 @@ public class AchievementManager : MonoBehaviour
             subscribedDiceManager.OnDiceFinalized -= OnDiceFinalized;
 
         ShopManager.OnCardUpgraded        -= OnCardUpgraded;
-        UpgradeManager.OnUpgradePurchased -= OnGemUpgradePurchased;
 
         subscribedCombatManager = null;
         subscribedDiceManager = null;
@@ -254,12 +252,6 @@ public class AchievementManager : MonoBehaviour
         stats.UpgradesThisRun++;
         if (card.UpgradeLevel > stats.MaxCardUpgradeLevelSeen)
             stats.MaxCardUpgradeLevelSeen = card.UpgradeLevel;
-        EvaluateAll();
-    }
-
-    private void OnGemUpgradePurchased()
-    {
-        stats.UpgradesThisRun++;
         EvaluateAll();
     }
 

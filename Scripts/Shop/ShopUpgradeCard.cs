@@ -10,7 +10,7 @@ public class ShopUpgradeCard : MonoBehaviour
     }
     public void UpgradeCard()
     {
-        ShopManager.OnCardUpgraded?.Invoke(card);
+        ShopManager.OnCardUpgradeRequested?.Invoke(card);
     }
     public Card GetCard()
     {
