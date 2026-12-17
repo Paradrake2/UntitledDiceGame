@@ -1,19 +1,20 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 public class Dice : MonoBehaviour
 {
     [SerializeField] private int value;
     [SerializeField] private int index;
-    [SerializeField] private TextMeshProUGUI valueText;
     [SerializeField] private TextMeshProUGUI multiplierText;
     [SerializeField] private DiceManager diceManager;
+    [SerializeField] private Image diceSpriteRenderer;
     public void SetValue(int newValue)
     {
         value = newValue;
-        if (valueText != null)
-        {
-            valueText.text = value.ToString();
-        }
+        
+        diceSpriteRenderer.sprite = diceManager.GetDiceSprite(value);
+        Debug.Log("Dice sprite updated for value: " + value);
+        
         // Update multiplier whenever the value changes
         UpdateMultiplier();
     }

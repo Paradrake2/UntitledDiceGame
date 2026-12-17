@@ -44,8 +44,7 @@ public class DamageManager : MonoBehaviour
             Debug.LogError("Player is null. Cannot apply damage.");
             return;
         }
-        var ctx = new StatusEffectContext(player, null, isPlayerEffect: false);
-        damage = player.StatusEffects.ModifyIncomingDamage(damage, isMagic, ctx);
+        // Player.TakeDamage owns incoming modifiers for every source of damage.
         player.TakeDamage(damage, isMagic);
     }
     private int IncreaseDamageFromUpgrades(int baseDamage, bool isMagic)

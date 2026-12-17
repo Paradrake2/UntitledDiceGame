@@ -82,8 +82,10 @@ public class Player : MonoBehaviour
     // Damage reduction from upgrades is applied before shield calculations.
     public int TakeDamage(int amount, bool isMagic, bool dealDamage = true)
     {
-        DamageContext context = new DamageContext(amount, isMagic, currentShield > 0, null, this, null); // will be used later
+        var context = new StatusEffectContext(this, CombatManager.Instance?.GetCurrentEnemy(), isPlayerEffect: true);
+        amount = statusEffects.ModifyIncomingDamage(amount, isMagic, context, consume: dealDamage);
         int reduced = Mathf.Max(0, amount - damageReduction);
+        if (!dealDamage) return reduced;
         Debug.Log("Damage:" + reduced);
         if (dealDamage)
         {
@@ -105,18 +107,8 @@ public class Player : MonoBehaviour
                 if (remaining >0 ) CombatManager.Instance?.NotifyPlayerHealthDamageTakenUI(remaining); // for UI animation
                 currentHealth = Mathf.Max(0, currentHealth - remaining);
             }
-        } else
-        {
-            if (!isMagic)
-            {
-                int shieldAbsorbed = Mathf.Min(currentShield, reduced);
-                int fakeShield = currentShield;
-                fakeShield -= shieldAbsorbed;
-                int remaining = reduced - shieldAbsorbed;
-                Debug.Log("Debug Damage: " + remaining);
-            }
         }
-        playerUI.UpdateTexts();
+        playerUI?.UpdateTexts();
         return reduced;
     }
     public void Heal(int amount)
@@ -190,6 +182,11 @@ public class Player : MonoBehaviour
             Debug.Log($"Player regenerates {heal} health at the start of the turn.");
             Heal(heal);
         }
+    }
+
+    public void RegenerateShield()
+    {
+        if (shieldRegen > 0) AddShield(shieldRegen);
     }
     public void SetCoins(int amount)
     {

@@ -9,7 +9,12 @@ public class DiceManager : MonoBehaviour
     public DiceManagerUI diceManagerUI;
     [SerializeField] private int diceCount = 3;
     [SerializeField] private int rerollsPerTurn = 3;
-
+    [SerializeField] private Sprite diceSprite1;
+    [SerializeField] private Sprite diceSprite2;
+    [SerializeField] private Sprite diceSprite3;
+    [SerializeField] private Sprite diceSprite4;
+    [SerializeField] private Sprite diceSprite5;
+    [SerializeField] private Sprite diceSprite6;
     /// <summary>
     /// Multiplier applied to a card's effect when N dice show the same face value.
     /// Index 1 = one matching die (no bonus), index 2 = pair, index 3 = triple, etc.
@@ -205,6 +210,19 @@ public class DiceManager : MonoBehaviour
         return diceValues[index];
     }
     private int RollSingle() => UnityEngine.Random.Range(1, 7);
+    public Sprite GetDiceSprite(int value)
+    {
+        return value switch
+        {
+            1 => diceSprite1,
+            2 => diceSprite2,
+            3 => diceSprite3,
+            4 => diceSprite4,
+            5 => diceSprite5,
+            6 => diceSprite6,
+            _ => null
+        };
+    }
 }
 
 [System.Serializable]

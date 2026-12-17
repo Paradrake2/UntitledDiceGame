@@ -79,7 +79,7 @@ public class StatusEffectHandler
         }
         return damage;
     }
-    public int ModifyIncomingDamage(int damage, bool isMagic, StatusEffectContext ctx)
+    public int ModifyIncomingDamage(int damage, bool isMagic, StatusEffectContext ctx, bool consume = true)
     {
         // Iterate over a copy to safely handle removals during the callback
         var effectsCopy = new List<StatusEffectInstance>(activeEffects);
@@ -92,9 +92,9 @@ public class StatusEffectHandler
                 continue;
 
             damage = instance.Effect.ModifyIncomingDamage(damage, isMagic, ctx);
-            if (instance.DecrementDuration() && activeEffects.Contains(instance))
+            if (consume && instance.DecrementDuration() && activeEffects.Contains(instance))
                 activeEffects.Remove(instance);
-            CombatManager.Instance.NotifyStatusEffectTriggered(instance.Effect, ctx.IsPlayerEffect);
+            if (consume) CombatManager.Instance.NotifyStatusEffectTriggered(instance.Effect, ctx.IsPlayerEffect);
         }
         Debug.Log("Modified incoming damage: " + damage);
         return damage;

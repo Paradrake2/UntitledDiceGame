@@ -5519,6 +5519,12 @@ MonoBehaviour:
   diceManagerUI: {fileID: 1144325789}
   diceCount: 3
   rerollsPerTurn: 3
+  diceSprite1: {fileID: 39516445742236537, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
+  diceSprite2: {fileID: 1813239885723335896, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
+  diceSprite3: {fileID: -8866378825118310145, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
+  diceSprite4: {fileID: 8680914486856551693, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
+  diceSprite5: {fileID: 3683005738938273507, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
+  diceSprite6: {fileID: 8848285711845288965, guid: fbe6cfaef50ebaf4a8c39679985bf75e, type: 3}
   duplicateMultipliers:
   - 0
   - 1

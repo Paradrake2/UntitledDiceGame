@@ -173,6 +173,7 @@ public class CombatManager : MonoBehaviour
                 player.StatusEffects.TriggerEffects(StatusEffectTrigger.StartOfTurn, playerContext);
                 if (!player.IsAlive) break;
                 player.RegenerateHealth();
+                player.RegenerateShield();
                 diceManager.ResetTurnRollState();
                 break;
             case BattlePhase.AwaitDice:

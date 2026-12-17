@@ -60,8 +60,6 @@ public class Enemy : ScriptableObject
         currentShield = enemyStats.shield;
         enemyStats.physicalAttackAmount = basePhysicalAttackAmount;
         enemyStats.magicalAttackAmount = baseMagicalAttackAmount;
-        enemyStats.healAmount = baseHealAmount;
-        enemyStats.shieldAmount = baseShieldAmount;
         statusEffects.Clear();
         if (specialEffect != null) specialEffect = Instantiate(specialEffect);
         specialEffect?.ResetRuntimeState();
@@ -112,7 +110,7 @@ public class Enemy : ScriptableObject
     }
     public void IncreaseTurnStats(int currentStage)
     {
-        enemyStats.shield += StageBasedStatIncrease(currentStage, shieldTurnIncrease);
+        enemyStats.shieldAmount += StageBasedStatIncrease(currentStage, shieldTurnIncrease);
         enemyStats.healAmount += StageBasedStatIncrease(currentStage, healTurnIncrease);
         enemyStats.physicalAttackDamage += StageBasedStatIncrease(currentStage, physicalAttackTurnIncrease);
         enemyStats.magicalAttackDamage += StageBasedStatIncrease(currentStage, magicalAttackTurnIncrease);
@@ -182,12 +180,18 @@ public class Enemy : ScriptableObject
 
     public void ModifyStats(int stage)
     {
-        enemyStats.maxHealth = baseMaxHealth + stage * 25;
-        if (baseShield != 0) enemyStats.shield = baseShield + (stage - 1) * 10;
-        if (basePhysicalAttackDamage != 0) enemyStats.physicalAttackDamage = basePhysicalAttackDamage + (stage - 1) * 5;
-        if (baseMagicalAttackDamage != 0) enemyStats.magicalAttackDamage = baseMagicalAttackDamage + (stage - 1) * 5;
-        if (baseHealAmount != 0) enemyStats.healAmount = baseHealAmount + (stage - 1) * 5;
-        if (baseShieldAmount != 0) enemyStats.shieldAmount = baseShieldAmount + (stage - 1) * 5;
+        int stageOffset = Mathf.Max(0, stage - 1);
+        enemyStats = new EnemyStats
+        {
+            maxHealth = baseMaxHealth + stage * 25,
+            shield = baseShield != 0 ? baseShield + stageOffset * 10 : 0,
+            physicalAttackDamage = basePhysicalAttackDamage != 0 ? basePhysicalAttackDamage + stageOffset * 5 : 0,
+            magicalAttackDamage = baseMagicalAttackDamage != 0 ? baseMagicalAttackDamage + stageOffset * 5 : 0,
+            physicalAttackAmount = basePhysicalAttackAmount,
+            magicalAttackAmount = baseMagicalAttackAmount,
+            healAmount = baseHealAmount != 0 ? baseHealAmount + stageOffset * 5 : 0,
+            shieldAmount = baseShieldAmount != 0 ? baseShieldAmount + stageOffset * 5 : 0
+        };
     }
     public int GetMaxHealth()
     {

@@ -19,8 +19,8 @@ public class DiceManagerUI : MonoBehaviour
             Dice diceComponent = newDice.GetComponent<Dice>();
             if (diceComponent != null)
             {
-                diceComponent.SetValue(diceValues[i]);
                 diceComponent.Initialize(i, diceManager);
+                diceComponent.SetValue(diceValues[i]);
             }
             else
             {

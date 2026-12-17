@@ -8,9 +8,10 @@ public class PoisonerEffect : SpecialEffect
     public StatusEffect statusEffect;
     public override void ApplyEffect(SpecialEffectContext context)
     {
-        if (Random.value < poisonChance)
+        if (statusEffect != null && Random.value < poisonChance)
         {
             context.player.StatusEffects.AddEffect(statusEffect, 3); // apply poison for 3 turns
+            CombatManager.Instance?.NotifyPlayerStatusEffectApplied(statusEffect);
         }
     }
 }

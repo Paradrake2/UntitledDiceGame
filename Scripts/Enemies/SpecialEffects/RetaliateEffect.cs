@@ -7,10 +7,9 @@ public class RetaliateEffect : SpecialEffect
     public float retaliatePercentage = 0.5f; // Retaliate with 50% of the damage taken
     public override void ModifyIncomingDamage(DamageContext context)
     {
-        if (context.HasShield && context.Amount > 0)
-        {
-            int retaliateDamage = Mathf.RoundToInt(context.Amount * retaliatePercentage); // Retaliate with x% of the damage taken
-            context.Player.TakeDamage(retaliateDamage, false); // Deal physical damage back to the attacker
-        }
+        if (context == null || context.IsMagic || context.Enemy == null || context.Player == null) return;
+        int shieldAbsorbed = Mathf.Min(context.Enemy.CurrentShield, Mathf.Max(0, context.Amount));
+        int retaliateDamage = Mathf.RoundToInt(shieldAbsorbed * retaliatePercentage);
+        if (retaliateDamage > 0) context.Player.TakeDamage(retaliateDamage, false);
     }
 }

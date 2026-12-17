@@ -613,6 +613,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 82f42a5f4db9158409801289f73d344e, type: 2}
   - {fileID: 11400000, guid: f5851274cac44c54c82979fc2e69da13, type: 2}
   - {fileID: 11400000, guid: 7ae2b2c5529069f478dda42495eb6772, type: 2}
+  - {fileID: 11400000, guid: 50e69c2d42e34672a6a22baaa7215274, type: 2}
   gems: 100
 --- !u!4 &310921065
 Transform:
