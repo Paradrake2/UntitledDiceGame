@@ -108,6 +108,38 @@ public class UpgradeManager : MonoBehaviour
         Save();
     }
 
+    public void ClearUpgradeSave()
+    {
+        var names = new HashSet<string>(purchasedLevels.Keys);
+        var upgradesByName = new Dictionary<string, Upgrade>();
+        if (availableUpgrades != null)
+            foreach (Upgrade upgrade in availableUpgrades)
+                if (upgrade != null) upgradesByName[upgrade.UpgradeName] = upgrade;
+        // Include saved upgrades outside the menu, without refunding duplicates.
+        foreach (Upgrade upgrade in Resources.LoadAll<Upgrade>("Upgrades"))
+            if (upgrade != null && !upgradesByName.ContainsKey(upgrade.UpgradeName))
+                upgradesByName.Add(upgrade.UpgradeName, upgrade);
+
+        int refund = 0;
+        foreach (var entry in upgradesByName)
+        {
+            string name = entry.Key;
+            Upgrade upgrade = entry.Value;
+            names.Add(name);
+            int level = purchasedLevels.TryGetValue(name, out int purchasedLevel)
+                ? purchasedLevel : PlayerPrefs.GetInt("Upgrade_" + name, 0);
+            level = Mathf.Clamp(level, 0, upgrade.MaxLevel);
+            for (int i = 0; i < level; i++)
+                refund += upgrade.GemCostForNextLevel(i);
+        }
+
+        foreach (string name in names)
+            PlayerPrefs.DeleteKey("Upgrade_" + name);
+        purchasedLevels.Clear();
+        gems += refund;
+        Save();
+    }
+
     // ── Persistence ───────────────────────────────────────────────────────────
 
     private void Save()

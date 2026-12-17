@@ -26,6 +26,14 @@ public class UpgradeMenuUI : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    public void ClearUpgradeSave()
+    {
+        if (UpgradeManager.Instance == null) return;
+        UpgradeManager.Instance.ClearUpgradeSave();
+        RefreshAll();
+        UpdateDescription(null);
+    }
+
     // Refreshes gem display and every upgrade slot.
     public void RefreshAll()
     {
